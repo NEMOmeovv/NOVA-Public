@@ -1,0 +1,20 @@
+node_modules/
+.android-sdk/
+android/.gradle/
+android/local.properties
+android/app/build/
+ios/App/DerivedData/
+.DS_Store
+dist/
+
+# Instance-specific generated configuration.
+config/mobile.local.json
+capacitor.config.json
+android/app/src/main/assets/capacitor.config.json
+ios/App/App/capacitor.config.json
+
+# Device-bound mTLS identities: never commit.
+secure/
+android/app/src/main/res/raw/*.p12
+android/app/src/main/assets/secure/*.p12
+ios/App/App/*.p12

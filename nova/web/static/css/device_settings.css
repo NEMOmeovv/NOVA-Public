@@ -1,0 +1,256 @@
+
+
+/* -------------------------------------------------------------------------- */
+/* 기기 관리 / mTLS                                                            */
+/* -------------------------------------------------------------------------- */
+
+.device-register-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px auto;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.device-register-form input,
+.device-register-form select {
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+}
+
+.device-register-form button {
+  height: 42px;
+  white-space: nowrap;
+}
+
+.device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.device-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.device-item-main {
+  min-width: 0;
+}
+
+.device-item-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+
+.device-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.device-active {
+  color: #8fe29a;
+  border: 1px solid rgba(143, 226, 154, 0.35);
+}
+
+.device-revoked {
+  color: #ff9b9b;
+  border: 1px solid rgba(255, 155, 155, 0.35);
+}
+
+.device-meta,
+.device-fingerprint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.device-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.device-fingerprint {
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.device-fingerprint code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.device-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 0 0 auto;
+  justify-content: center;
+}
+
+.device-item-actions button {
+  min-width: 128px;
+  height: 38px;
+}
+
+.device-item-actions .danger-button {
+  color: #ffb0b0;
+  border-color: rgba(255, 120, 120, 0.4);
+}
+
+.device-issued {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid rgba(143, 226, 154, 0.35);
+  border-radius: 10px;
+  background: rgba(143, 226, 154, 0.05);
+}
+
+.device-issued-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.device-issued-warning {
+  margin: 9px 0;
+  color: #ffdb8a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.device-issued-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.device-issued-row span {
+  width: 70px;
+  color: var(--muted);
+}
+
+.device-issued-row code {
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.device-download-button {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.device-download-button:hover {
+  text-decoration: none;
+}
+
+.device-empty {
+  padding: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .device-register-form {
+    grid-template-columns: 1fr;
+  }
+
+  .device-register-form button {
+    width: 100%;
+  }
+
+  .device-item {
+    flex-direction: column;
+  }
+
+  .device-item-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .device-item-actions button {
+    flex: 1 1 140px;
+  }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* 모바일 앱 배포                                                              */
+/* -------------------------------------------------------------------------- */
+
+.app-build-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.app-build-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.app-build-item > div {
+  min-width: 0;
+}
+
+.app-build-item strong,
+.app-build-item small {
+  display: block;
+}
+
+.app-build-item small {
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+.app-download-button {
+  flex: 0 0 auto;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.app-download-button.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+@media (max-width: 720px) {
+  .app-build-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-build-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .app-download-button {
+    justify-content: center;
+    width: 100%;
+  }
+}

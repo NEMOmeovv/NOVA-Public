@@ -1,0 +1,218 @@
+/* ECHO is a separate project surface; NOVA supplies the authenticated shell. */
+
+/* Outer shell, topbar and tabs are shared with NOVA through .project-dashboard. */
+
+.echo-panel {
+  min-height: 0;
+}
+
+.echo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 17px;
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 0 0;
+  background: var(--panel);
+}
+
+.echo-toolbar h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.echo-toolbar small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.echo-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.echo-toolbar-actions button {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.echo-indicator {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #151515;
+  color: #b9c9d7;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.echo-indicator[data-ok="true"] {
+  border-color: rgba(132, 213, 185, 0.32);
+  background: rgba(132, 213, 185, 0.07);
+  color: #96dec6;
+}
+
+.echo-workspace-frame {
+  display: block;
+  width: 100%;
+  height: min(78vh, 860px);
+  min-height: 560px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: #111;
+}
+
+.echo-cert-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.echo-cert-form label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.echo-cert-form input,
+.echo-cert-form select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+}
+
+.echo-cert-form button {
+  width: 100%;
+  min-height: 42px;
+}
+
+.echo-cert-form small {
+  min-height: 18px;
+}
+
+.echo-issued {
+  max-width: 780px;
+  margin: 16px 0;
+  padding: 17px;
+  border: 1px solid #4d755f;
+  border-radius: 12px;
+  background: #13291c;
+  line-height: 1.9;
+}
+
+.echo-issued code {
+  overflow-wrap: anywhere;
+}
+
+.echo-download-link,
+.echo-settings-link {
+  display: inline-block;
+  margin: 9px 0;
+  color: #91d8fc;
+  text-decoration: underline;
+}
+
+.echo-connection-status {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+}
+
+.echo-dashboard .card {
+  margin: 0 0 18px;
+}
+
+.echo-dashboard button {
+  cursor: pointer;
+}
+
+.echo-shared-tabs {
+  margin-top: 18px;
+}
+
+.echo-shared-tabs h2 {
+  margin: 4px 0;
+  font-size: 17px;
+}
+
+.echo-synced-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 450px;
+  margin-top: 14px;
+  overflow: auto;
+}
+
+.echo-synced-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.echo-synced-tab div {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.echo-synced-tab strong,
+.echo-synced-tab small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.echo-synced-tab small {
+  color: var(--muted);
+}
+
+.echo-synced-tab button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 740px) {
+  .echo-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .echo-toolbar-actions {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .echo-workspace-frame {
+    height: 72vh;
+    min-height: 440px;
+  }
+
+  .echo-synced-tab {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .echo-synced-tab button {
+    align-self: flex-end;
+  }
+}

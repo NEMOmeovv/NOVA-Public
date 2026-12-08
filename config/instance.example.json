@@ -1,0 +1,27 @@
+{
+  "network": {
+    "public_host": "nova.example.com",
+    "bridge_bind_host": "0.0.0.0",
+    "bridge_port": 8766,
+    "probe_host": "1.1.1.1"
+  },
+  "windows": {
+    "host": "192.0.2.100",
+    "user": "YOUR_WINDOWS_USER",
+    "mac": "00:11:22:33:44:55",
+    "broadcast": "192.0.2.255",
+    "wol_port": 9,
+    "apollo_port": 47990
+  },
+  "lucid": {
+    "vault": "~/LUCID",
+    "github_owner": "YOUR_GITHUB_OWNER",
+    "github_repo": "LUCID",
+    "github_branch": "main"
+  },
+  "llm": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "server_binary": ""
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NOVA</string>
+    <string name="title_activity_main">NOVA</string>
+    <string name="package_name">com.nemomeovv.nova</string>
+    <string name="custom_url_scheme">com.nemomeovv.nova</string>
+    <string name="nova_agent_accessibility_description">사용자 허용 시 NOVA에서 Android 화면 상태를 관찰하고 승인된 작업을 수행합니다. 앱에서 언제든 끌 수 있습니다.</string>
+</resources>

@@ -1,0 +1,257 @@
+/* ATLAS: external integrations, agents and tool execution console.
+ * Outer project dimensions are shared with LUCID via .project-dashboard.
+ */
+
+.atlas-dashboard .tab-panel {
+  min-width: 0;
+}
+
+.atlas-dashboard .card {
+  margin-bottom: 16px;
+}
+
+.atlas-dashboard .card > h2,
+.atlas-dashboard .section-heading h2 {
+  margin: 0 0 6px;
+}
+
+.atlas-dashboard .card > .muted,
+.atlas-dashboard .section-heading .muted {
+  line-height: 1.55;
+}
+
+.atlas-dashboard .button-row button,
+.atlas-dashboard .form-stack input,
+.atlas-dashboard .form-stack select,
+.atlas-dashboard .form-stack textarea,
+.atlas-dashboard .android-control-line select,
+.atlas-dashboard .android-control-line button {
+  min-height: 42px;
+}
+
+.atlas-dashboard .atlas-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.atlas-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 82px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.atlas-metric span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.atlas-metric strong {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.atlas-tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.atlas-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  min-height: 118px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.atlas-tool strong {
+  font-size: 14px;
+}
+
+.atlas-tool small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.atlas-tool p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.atlas-dashboard .api-key-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.atlas-dashboard .api-key-item {
+  border-radius: 10px;
+}
+
+.atlas-dashboard .api-key-heading strong {
+  font-size: 14px;
+}
+
+.atlas-dashboard .key-status {
+  font-size: 12px;
+}
+
+.provider-tuning-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.provider-tuning-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.provider-tuning-grid label > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.provider-tuning-grid select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 10px;
+}
+
+.llm-usage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #151515;
+}
+
+.llm-usage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.llm-usage-heading span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.llm-usage-heading strong {
+  text-align: right;
+  font-size: 14px;
+}
+
+.llm-usage-panel small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.llm-usage-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #2a2a2a;
+}
+
+.llm-usage-track > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #777;
+  transition: width 180ms ease;
+}
+
+.provider-action-row {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.provider-action-row-4 {
+  grid-template-columns: repeat(4, minmax(132px, 1fr));
+}
+
+.provider-action-row-3 {
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+}
+
+.provider-action-row button {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  margin: 0;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.atlas-dashboard details {
+  border-color: var(--border);
+}
+
+.atlas-dashboard details > summary {
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .atlas-dashboard .atlas-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atlas-tool-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atlas-dashboard .api-key-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .atlas-dashboard .atlas-metrics,
+  .atlas-tool-list,
+  .atlas-dashboard .api-key-list,
+  .provider-tuning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .provider-action-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(132px, 1fr);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .provider-action-row-4,
+  .provider-action-row-3 {
+    grid-template-columns: none;
+  }
+}

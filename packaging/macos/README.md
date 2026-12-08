@@ -1,0 +1,1 @@
+# macOS Packaging\n\nTarget: `macos-universal` (Apple Silicon + Intel).\n

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ATLAS · NOVA</title>
+  <link rel="stylesheet" href="/static/css/common.css?v=4">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v=21">
+  <link rel="stylesheet" href="/static/css/device_settings.css?v=2">
+  <link rel="stylesheet" href="/static/css/android_control.css?v=2">
+  <link rel="stylesheet" href="/static/css/atlas.css?v=6">
+  <link rel="stylesheet" href="/static/css/unified-theme.css?v=1">
+</head>
+<body>
+<main class="dashboard project-dashboard atlas-dashboard">
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-symbol nova-symbol" aria-hidden="true">
+        <span class="nova-symbol-core">A</span>
+        <span class="nova-symbol-orbit"></span>
+      </span>
+      <nav class="project-switcher" aria-label="프로젝트 전환">
+        <a class="project-link" href="/">NOVA</a>
+        <a class="project-link" href="/lucid">LUCID</a>
+        <a class="project-link active" href="/atlas" aria-current="page">ATLAS</a>
+        <a class="project-link" href="/echo">ECHO</a>
+        <a class="project-link" href="/calendar">CALENDAR</a>
+      </nav>
+    </div>
+    <button id="logoutBtn" type="button">로그아웃</button>
+  </header>
+
+  <nav class="tabs" aria-label="ATLAS 관리">
+    <button class="tab-button active" type="button" data-tab="atlasOverviewTab">개요</button>
+    <button class="tab-button" type="button" data-tab="apiSettingsTab">API · AI 연결</button>
+    <button class="tab-button" type="button" data-tab="androidControlTab">Android</button>
+    <button class="tab-button" type="button" data-tab="atlasToolsTab">도구 · MCP</button>
+  </nav>
+
+  <section id="atlasOverviewTab" class="tab-panel">
+    <section class="card">
+      <small class="muted">Adaptive Tool Layer for Actions & Services</small>
+      <h2>연결 및 실행 관리</h2>
+      <p class="muted">NOVA는 요청을 판단하고, ATLAS는 외부 API·도구·기기 연결을 담당합니다. LUCID는 별도의 기억·지식 계층입니다.</p>
+      <div id="atlasOverviewStats" class="atlas-metrics">상태 확인 중...</div>
+      <div class="button-row">
+        <button id="atlasRefreshBtn" type="button">상태 새로고침</button>
+        <button id="atlasProbeBtn" type="button">Worker 진단 요청</button>
+      </div>
+      <p id="atlasOverviewMessage" class="muted" role="status"></p>
+    </section>
+    <section class="card">
+      <h2>외부 도구 통합 현황</h2>
+      <div id="atlasCatalogPreview" class="atlas-tool-list">도구 목록 확인 중...</div>
+    </section>
+    <section class="card">
+      <h2>저장소 및 권한 안내</h2>
+      <p class="muted">ATLAS는 별도의 Pi 프로세스로 실행됩니다. 현재 API 키 원문은 기존 Raspberry Pi NOVA의 비밀 저장소에 유지됩니다. ATLAS 관리 화면으로 접근 경로를 분리했으며, 별도 ATLAS 저장소·실행 프로세스로의 자격증명 이전은 후속 단계입니다.</p>
+      <p class="muted">실행 권한이 없는 외부 에이전트·MCP·AI 모델을 이 화면에서 사용 가능한 것으로 표시하지 않습니다.</p>
+    </section>
+  </section>
+
+  <!-- 외부 데이터 API Key 관리 -->
+  <section id="apiSettingsTab" class="tab-panel hidden">
+    <section class="card">
+      <h2>LLM Provider</h2>
+      <p class="muted">NOVA의 응답 엔진을 선택합니다. 기본값은 로컬 LLM이며, Gemini는 API 무료 등급, Codex는 ChatGPT 요금제 기반 CLI 인증을 사용합니다.</p>
+      <div class="form-stack">
+        <select id="llmProviderSelect">
+          <option value="local">Local LLM</option>
+          <option value="gemini">Gemini API</option>
+          <option value="codex">GPT · Codex CLI</option>
+        </select>
+        <div id="llmProviderStatus" class="metric">상태 확인 중...</div>
+        <div class="button-row">
+          <button id="llmProviderSaveBtn" type="button">LLM 선택 저장</button>
+          <button id="llmProviderRefreshBtn" type="button">상태 새로고침</button>
+        </div>
+        <small id="llmProviderAction" class="api-key-action"></small>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>외부 API · AI 연결 설정</h2>
+      <p class="muted">
+        API Key는 Raspberry Pi의 .secrets 폴더에만 저장하며 원문을 웹에 다시 표시하지 않습니다.
+        Codex CLI는 API Key 대신 Pi에 저장된 ChatGPT 로그인 상태를 사용합니다.
+      </p>
+
+      <div class="api-key-list">
+        <div class="api-key-item">
+          <div class="api-key-heading">
+            <strong>날씨 API</strong>
+            <span id="weatherKeyStatus" class="key-status">확인 중...</span>
+          </div>
+          <small>기상청 단기예보·초단기실황 등에 사용할 Service Key</small>
+          <div class="api-key-row">
+            <input id="weatherApiKey" type="password"
+                   autocomplete="off" placeholder="날씨 API Service Key">
+          </div>
+          <div class="api-key-actions">
+            <button type="button" data-save-api-key="weather">API Key 저장</button>
+            <button type="button" data-clear-api-key="weather">삭제</button>
+          </div>
+          <small id="weatherKeyAction" class="api-key-action"></small>
+        </div>
+
+        <div class="api-key-item">
+          <div class="api-key-heading">
+            <strong>대기질 API</strong>
+            <span id="airQualityKeyStatus" class="key-status">확인 중...</span>
+          </div>
+          <small>미세먼지·초미세먼지·대기오염 정보용 Service Key</small>
+          <div class="api-key-row">
+            <input id="airQualityApiKey" type="password"
+                   autocomplete="off" placeholder="대기질 API Service Key">
+          </div>
+          <div class="api-key-actions">
+            <button type="button" data-save-api-key="air_quality">API Key 저장</button>
+            <button type="button" data-test-api-key="air_quality">연결 테스트</button>
+            <button type="button" data-clear-api-key="air_quality">삭제</button>
+          </div>
+          <small id="airQualityKeyAction" class="api-key-action"></small>
+        </div>
+
+        <div class="api-key-item">
+          <div class="api-key-heading">
+            <strong>NAVER API HUB</strong>
+            <span id="naverKeyStatus" class="key-status">확인 중...</span>
+          </div>
+          <small>네이버 검색 API HUB의 Client ID와 Client Secret</small>
+          <div class="api-key-row naver-credentials">
+            <input id="naverClientId" type="password"
+                   autocomplete="off" placeholder="NAVER Client ID">
+            <input id="naverClientSecret" type="password"
+                   autocomplete="off" placeholder="NAVER Client Secret">
+          </div>
+          <div class="api-key-actions">
+            <button type="button" data-save-api-key="naver">API Key 저장</button>
+            <button type="button" data-test-api-key="naver">연결 테스트</button>
+            <button type="button" data-clear-api-key="naver">삭제</button>
+          </div>
+          <small id="naverKeyAction" class="api-key-action"></small>
+        </div>
+
+        <div class="api-key-item">
+          <div class="api-key-heading">
+            <strong>Gemini API</strong>
+            <span id="geminiKeyStatus" class="key-status">확인 중...</span>
+          </div>
+          <small>Google AI Studio에서 발급한 Gemini API Key. 모델과 추론 수준을 별도로 선택할 수 있습니다.</small>
+          <div class="provider-tuning-grid">
+            <label>
+              <span>모델</span>
+              <select id="geminiModelSelect" aria-label="Gemini 모델"></select>
+            </label>
+            <label>
+              <span>추론</span>
+              <select id="geminiReasoningSelect" aria-label="Gemini 추론 수준"></select>
+            </label>
+          </div>
+          <div class="llm-usage-panel" aria-live="polite">
+            <div class="llm-usage-heading">
+              <span>사용량</span>
+              <strong id="geminiUsageValue">확인 중...</strong>
+            </div>
+            <small id="geminiUsageMeta">NOVA 사용량을 불러오는 중...</small>
+          </div>
+          <div class="api-key-row">
+            <input id="geminiApiKey" type="password"
+                   autocomplete="off" placeholder="Gemini API Key">
+          </div>
+          <div class="api-key-actions provider-action-row provider-action-row-4">
+            <button id="geminiSettingsSave" type="button">모델 설정 저장</button>
+            <button type="button" data-save-api-key="gemini">API Key 저장</button>
+            <button type="button" data-test-api-key="gemini">연결 테스트</button>
+            <button type="button" data-clear-api-key="gemini">삭제</button>
+          </div>
+          <small id="geminiKeyAction" class="api-key-action"></small>
+        </div>
+
+        <div class="api-key-item">
+          <div class="api-key-heading">
+            <strong>Codex CLI · ChatGPT</strong>
+            <span id="codexKeyStatus" class="key-status">확인 중...</span>
+          </div>
+          <small id="codexMeta">
+            Raspberry Pi의 Codex CLI 설치 및 ChatGPT 로그인 상태를 확인합니다.
+          </small>
+          <div class="provider-tuning-grid">
+            <label>
+              <span>모델</span>
+              <select id="codexModelSelect" aria-label="Codex 모델"></select>
+            </label>
+            <label>
+              <span>추론</span>
+              <select id="codexReasoningSelect" aria-label="Codex 추론 수준"></select>
+            </label>
+          </div>
+          <div class="llm-usage-panel" aria-live="polite">
+            <div class="llm-usage-heading">
+              <span>포함 사용량</span>
+              <strong id="codexUsageValue">확인 중...</strong>
+            </div>
+            <div class="llm-usage-track" aria-hidden="true">
+              <span id="codexUsageBar"></span>
+            </div>
+            <small id="codexUsageMeta">ChatGPT 요금제 한도를 확인하는 중...</small>
+          </div>
+          <div class="api-key-actions provider-action-row provider-action-row-3">
+            <button id="codexSettingsSave" type="button">모델 설정 저장</button>
+            <button id="codexRefreshStatus" type="button">상태 새로고침</button>
+            <button type="button" data-test-api-key="codex">실제 호출 테스트</button>
+          </div>
+          <small id="codexKeyAction" class="api-key-action"></small>
+        </div>
+
+        <div class="api-key-item">
+          <div class="api-key-heading">
+            <strong>환율 API</strong>
+            <span id="exchangeRateKeyStatus" class="key-status">확인 중...</span>
+          </div>
+          <small>환율 조회 데이터 API에서 발급받은 인증키</small>
+          <div class="api-key-row">
+            <input id="exchangeRateApiKey" type="password"
+                   autocomplete="off" placeholder="환율 API Key">
+          </div>
+          <div class="api-key-actions">
+            <button type="button" data-save-api-key="exchange_rate">API Key 저장</button>
+            <button type="button" data-test-api-key="exchange_rate">연결 테스트</button>
+            <button type="button" data-clear-api-key="exchange_rate">삭제</button>
+          </div>
+          <small id="exchangeRateKeyAction" class="api-key-action"></small>
+        </div>
+      </div>
+    </section>
+  </section>
+
+
+  <!-- NOVA APK 내장 Android 제어 / 웹에서 승인된 작업 요청 -->
+  <section id="androidControlTab" class="tab-panel hidden">
+    <section class="card" id="androidNativeSettings" hidden>
+      <h2>이 휴대폰의 자동화</h2>
+      <p class="muted">NOVA Android 앱에서 직접 켜고 끕니다. Android 접근성 권한도 별도로 허용해야 합니다.</p>
+      <div class="android-control-line">
+        <label for="androidLocalToggle">Android 제어 사용</label>
+        <input type="checkbox" id="androidLocalToggle" aria-label="Android 제어 ON/OFF">
+        <strong id="androidLocalState">확인 중</strong>
+      </div>
+      <p id="androidLocalPermission" class="muted">접근성 상태 확인 중</p>
+      <button type="button" id="androidAccessibilitySettings">Android 접근성 설정 열기</button>
+      <p class="muted">끄면 앱 내부 제어는 즉시 중지됩니다. Android 시스템 접근성 권한은 설정에서 별도로 철회할 수 있습니다.</p>
+    </section>
+    <section class="card">
+      <h2>Android 기기 원격 제어</h2>
+      <p class="muted">휴대폰에서 NOVA 앱이 실행 중이고 제어가 켜져 있어야 합니다. 실제 동작은 휴대폰에서 한 번 더 승인해야 합니다.</p>
+      <p id="androidRemoteStatus" class="muted">기기 상태 확인 중...</p>
+      <div class="android-control-line">
+        <label for="androidDeviceSelect">대상 기기</label>
+        <select id="androidDeviceSelect" aria-label="Android 제어 대상 기기"></select>
+        <label for="androidActionSelect">동작</label>
+        <select id="androidActionSelect">
+          <option value="back">뒤로 가기</option>
+          <option value="home">홈 화면 이동</option>
+        </select>
+        <button id="androidSendAction" type="button" disabled>휴대폰에 요청</button>
+        <button id="androidRefreshDevices" type="button">상태 새로고침</button>
+      </div>
+      <p id="androidControlMessage" class="muted" role="status">기기 제어 대기 중</p>
+      <details>
+        <summary>ARTEMIS 통합 상태</summary>
+        <p class="muted">현재 APK에는 NOVA의 접근성 기반 제어 서비스가 들어갑니다. Google ARTEMIS의 Python·ADB·VLM 전체 런타임이 APK 안에서 실행되는 단계는 아닙니다. AI 자연어 자율 조작은 후속 개발 대상입니다.</p>
+      </details>
+    </section>
+  </section>
+
+
+  <section id="atlasToolsTab" class="tab-panel hidden">
+    <section class="card">
+      <h2>OpenMausBot 연결 준비</h2>
+      <p class="muted">별도 OpenMausBot 서버의 연결 정보를 보관하고 로컬 서버 상태만 진단합니다. 현재 MCP 명령 실행 및 작업 위임은 비활성화되어 있습니다.</p>
+      <p class="muted">실행 서버는 라즈베리파이에서 127.0.0.1로 바인딩해야 합니다. 페어링 토큰은 Git에 저장하지 않으며 화면에 다시 표시하지 않습니다.</p>
+      <div class="form-stack">
+        <label for="mausbotEndpoint">로컬 OpenMausBot 주소</label>
+        <select id="mausbotEndpoint">
+          <option value="http://127.0.0.1:8799">127.0.0.1:8799</option>
+          <option value="http://127.0.0.1:18799">127.0.0.1:18799</option>
+          <option value="http://127.0.0.1:28799">127.0.0.1:28799</option>
+        </select>
+        <label for="mausbotToken">페어링된 세션 토큰 (선택한 기기의 로컬 설정에 암호화되지 않은 비밀 파일로 저장)</label>
+        <input id="mausbotToken" type="password" autocomplete="new-password" placeholder="토큰을 입력한 경우에만 갱신됩니다">
+        <label class="atlas-mausbot-switch" for="mausbotEnabled">
+          <input id="mausbotEnabled" type="checkbox"> 연결 사용 (상태 진단만)
+        </label>
+        <div class="button-row">
+          <button id="mausbotSave" type="button">설정 저장</button>
+          <button id="mausbotProbe" type="button">로컬 서버 확인</button>
+          <button id="mausbotDisable" type="button">연결 끄기</button>
+          <button id="mausbotForget" type="button">토큰 삭제</button>
+        </div>
+      </div>
+      <p id="mausbotStatus" role="status" class="muted">연결 정보 확인 중...</p>
+      <small class="muted">참조: <a href="https://github.com/milind-soni/OpenMausBot/blob/main/docs/mcp-server.md" target="_blank" rel="noopener noreferrer">OpenMausBot 공식 MCP 연결 문서</a>. 실제 연결 전 프로젝트와 엔진 설치, 사용자 페어링이 필요합니다.</small>
+    </section>
+    <section class="card">
+      <h2>도구 · MCP 목록</h2>
+      <p class="muted">현재 연결된 도구와 검토 중인 후보를 구분해 표시합니다. 도구를 설치하거나 작업을 실행하는 버튼은 준비된 권한 검증 이후 추가합니다.</p>
+      <div id="atlasToolCatalog" class="atlas-tool-list">도구 목록 확인 중...</div>
+    </section>
+  </section>
+</main>
+<script type="module" src="/static/js/tab_navigation.js?v=1"></script>
+<script type="module" src="/static/js/api_settings.js?v=7"></script>
+<script type="module" src="/static/js/android_control.js?v=2"></script>
+<script type="module" src="/static/js/mausbot.js?v=1"></script>
+<script type="module" src="/static/js/atlas.js?v=2"></script>
+</body>
+</html>

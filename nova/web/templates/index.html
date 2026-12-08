@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>NOVA</title>
+  <link rel="stylesheet" href="/static/css/common.css?v=4">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v=28">
+  <link rel="stylesheet" href="/static/css/device_settings.css?v=2">
+  <link rel="stylesheet" href="/static/css/unified-theme.css?v=1">
+</head>
+<body>
+<main class="dashboard">
+  <!-- 상단 영역: 사이트 이름과 세션 종료 -->
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-symbol nova-symbol" aria-hidden="true">
+        <span class="nova-symbol-core">N</span>
+        <span class="nova-symbol-orbit"></span>
+      </span>
+      <nav class="project-switcher" aria-label="프로젝트 전환">
+        <a class="project-link active" href="/" aria-current="page">NOVA</a>
+        <a class="project-link" href="/lucid">LUCID</a>
+        <a class="project-link" href="/atlas">ATLAS</a>
+        <a class="project-link" href="/echo">ECHO</a>
+        <a class="project-link" href="/calendar">CALENDAR</a>
+      </nav>
+    </div>
+    <button id="logoutBtn" type="button">로그아웃</button>
+  </header>
+
+  <!-- 상단 탭 -->
+  <nav class="tabs" aria-label="NOVA 설정 탭">
+    <button id="dashboardTabButton" class="tab-button active"
+            type="button" data-tab="dashboardTab">대시보드</button>
+    <button id="serverLogsTabButton" class="tab-button"
+            type="button" data-tab="serverLogsTab">서버 로그</button>
+    <button id="devicesTabButton" class="tab-button"
+            type="button" data-tab="devicesTab">기기 관리</button>
+    <div class="pc-tab-actions" aria-label="Windows PC 빠른 전원 제어">
+      <button id="topWakeBtn" class="pc-quick-button" type="button">PC 켜기</button>
+      <button id="topShutdownBtn" class="pc-quick-button danger" type="button" disabled>PC 끄기</button>
+    </div>
+  </nav>
+
+  <section id="dashboardTab" class="tab-panel">
+  <!-- NOVA Avatar Interface -->
+  <section class="card nova-avatar-card">
+    <div class="nova-avatar-stage" id="novaAvatarStage" aria-label="NOVA avatar viewport">
+      <div class="nova-avatar-scanline"></div>
+      <div class="nova-avatar-orbit orbit-a"></div>
+      <div class="nova-avatar-orbit orbit-b"></div>
+
+      <div class="nova-avatar-placeholder" aria-hidden="true">
+        <div class="nova-avatar-head"></div>
+        <div class="nova-avatar-body"></div>
+      </div>
+
+      <div class="nova-avatar-stage-label" aria-live="polite">
+        <span class="nova-avatar-status-dot"></span>
+        <span id="novaAvatarStageStatus">AVATAR LINK · IDLE</span>
+      </div>
+    </div>
+
+    <div class="nova-avatar-console">
+      <div>
+        <small class="nova-eyebrow">NOVA PERSONAL INTERFACE</small>
+        <h2>NOVA</h2>
+        <p class="nova-avatar-description">
+          향후 Live2D·3D 아바타가 이 영역에 상시 표시됩니다.
+          대화, 생각 중, 알림, 오류, 음성 출력 상태에 따라 표정과 동작이 바뀌도록 연결할 예정입니다.
+        </p>
+      </div>
+
+      <div class="nova-avatar-state-grid">
+        <div class="nova-avatar-state">
+          <span>Engine</span>
+          <strong id="novaEngineStatus">확인 중...</strong>
+        </div>
+        <div class="nova-avatar-state">
+          <span>Avatar</span>
+          <strong id="novaAvatarStatus">Idle</strong>
+        </div>
+        <div class="nova-avatar-state">
+          <span>Voice</span>
+          <strong>Not Set</strong>
+        </div>
+        <div class="nova-avatar-state">
+          <span>Desktop Pet</span>
+          <strong>Planned</strong>
+        </div>
+      </div>
+
+      <div class="nova-avatar-capabilities" id="novaStateIndicators">
+        <span data-nova-state="idle" class="active">Idle</span>
+        <span data-nova-state="listening">Listening</span>
+        <span data-nova-state="thinking">Thinking</span>
+        <span data-nova-state="speaking">Speaking</span>
+        <span data-nova-state="alert">Alert</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하드웨어 상태 -->
+  <section class="card">
+    <h2>Raspberry Pi</h2>
+    <div id="system" class="grid">불러오는 중...</div>
+  </section>
+
+  <!-- NOVA 장기 기억 -->
+  <section class="card">
+    <h2>Memory</h2>
+    <div id="memoryStatus" class="grid">불러오는 중...</div>
+    <details>
+      <summary>장기 기억 보기</summary>
+      <div id="memoryItems" class="memory-list">불러오는 중...</div>
+    </details>
+    <details>
+      <summary>에피소드 요약 보기</summary>
+      <div id="episodeItems" class="memory-list">불러오는 중...</div>
+    </details>
+  </section>
+
+  <!-- Windows PC 제어 -->
+  <section class="card">
+    <h2>Windows PC</h2>
+    <div id="pcStatus" class="grid">확인 중...</div>
+    <div class="button-row">
+      <button id="wakeBtn" type="button">PC 켜기</button>
+      <button id="shutdownBtn" type="button" disabled>PC 끄기</button>
+      <small id="pcAction"></small>
+    </div>
+
+    <details>
+      <summary>긴급 PC 복구</summary>
+      <div class="form-stack">
+        <small>
+          Apollo 관리자 정보는 저장하지 않고 이번 요청에만 사용합니다.
+        </small>
+        <input id="apolloUsername" autocomplete="username"
+               placeholder="Apollo 관리자 ID">
+        <input id="apolloPassword" type="password"
+               autocomplete="current-password"
+               placeholder="Apollo 관리자 비밀번호">
+        <div class="button-row">
+          <button id="apolloTestBtn" type="button">Apollo 연결 확인</button>
+          <button id="moonlightPairBtn" type="button">Moonlight 페어링</button>
+          <button id="tailscaleRecoverBtn" type="button">Tailscale 복구</button>
+        </div>
+        <small id="apolloRecoveryAction"></small>
+      </div>
+    </details>
+  </section>
+
+  <!-- Discord Bot 설정 -->
+  <section class="card">
+    <h2>Discord</h2>
+    <div id="discordStatus" class="grid">확인 중...</div>
+    <div class="form-stack">
+      <small>Bot Token은 저장 후 다시 표시되지 않습니다.</small>
+      <input id="discordToken" type="password"
+             placeholder="Bot Token (처음 설정/변경할 때만)">
+      <input id="discordOwner" placeholder="내 Discord User ID">
+      <input id="discordGuild" placeholder="Discord Server ID (선택)">
+      <div class="button-row">
+        <button id="discordSaveBtn" type="button">설정 저장</button>
+        <button id="discordStartBtn" type="button">Bot 시작</button>
+        <button id="discordStopBtn" type="button">Bot 중지</button>
+        <button id="discordTestBtn" type="button">DM 테스트</button>
+      </div>
+      <small id="discordAction"></small>
+    </div>
+  </section>
+
+  <!-- 예약 작업 관리 -->
+  <section class="card">
+    <h2>예약 작업</h2>
+    <small>
+      웹 또는 NOVA 채팅에서 등록한 예약을 함께 관리합니다.
+      정보·요약 작업은 실행 10분 전에 미리 준비합니다.
+    </small>
+
+    <div class="form-stack">
+      <input id="scheduleTitle" placeholder="작업 이름">
+      <textarea id="schedulePrompt" rows="3"
+                placeholder="실행할 작업 예: 게임 뉴스 5개 요약해서 알려줘"></textarea>
+
+      <div class="form-row">
+        <select id="scheduleType">
+          <option value="once">한 번만</option>
+          <option value="daily">매일</option>
+          <option value="weekdays">평일</option>
+        </select>
+        <input id="scheduleDate" type="date">
+        <input id="scheduleTime" type="time">
+      </div>
+
+      <div class="schedule-workflow-editor">
+        <div class="schedule-workflow-heading">
+          <div>
+            <strong>Workflow Steps</strong>
+            <small>LLM이 만든 실행 순서를 확인하거나 직접 구성할 수 있습니다.</small>
+          </div>
+          <button id="scheduleAddStepBtn" type="button">Step 추가</button>
+        </div>
+        <div id="scheduleWorkflowSteps" class="schedule-workflow-steps"></div>
+      </div>
+
+      <label>
+        <input id="scheduleDiscord" type="checkbox" checked>
+        실행 완료 결과를 Discord DM으로 보내기 (Workflow 내 Discord Step과 별도)
+      </label>
+
+      <div class="button-row">
+        <button id="scheduleSaveBtn" type="button">예약 추가</button>
+        <button id="scheduleCancelBtn" class="hidden"
+                type="button">수정 취소</button>
+        <small id="scheduleAction"></small>
+      </div>
+    </div>
+
+    <div id="scheduleList" class="schedule-list">불러오는 중...</div>
+  </section>
+
+  <!-- 웹 채팅 -->
+  <section class="card">
+    <h2>Local LLM</h2>
+    <small>Gemma 4 E2B · llama.cpp · local</small>
+
+    <div class="reasoning-control">
+      <div class="reasoning-control-heading">
+        <label for="reasoningSlider">Reasoning</label>
+        <strong id="reasoningValue">균형</strong>
+      </div>
+      <input id="reasoningSlider"
+             type="range"
+             min="0"
+             max="3"
+             step="1"
+             value="1"
+             aria-describedby="reasoningHint">
+      <div class="reasoning-labels" aria-hidden="true">
+        <span>빠름</span>
+        <span>균형</span>
+        <span>깊게</span>
+        <span>최대</span>
+      </div>
+      <small id="reasoningHint">
+        일반 대화 전체에 적용됩니다. Discord와 다른 NOVA 대화 채널도 같은 설정을 사용하며, 예약 작업은 항상 최대 reasoning으로 실행됩니다.
+      </small>
+    </div>
+
+    <div class="chat-workspace">
+      <div class="chat-main">
+        <div id="chatLog" class="chat-log"></div>
+        <div class="chat-row">
+          <div class="chat-input-shell">
+            <textarea id="chatInput" placeholder="NOVA에게 메시지 입력"></textarea>
+            <div
+              id="slashCommandMenu"
+              class="slash-command-menu hidden"
+              role="listbox"
+              aria-label="슬래시 명령어"
+            ></div>
+          </div>
+          <button id="sendBtn" type="button">전송</button>
+        </div>
+      </div>
+
+      <aside class="agent-process-panel" aria-live="polite">
+        <div class="agent-process-heading">
+          <div>
+            <strong>Reasoning Activity</strong>
+            <small>요청 해석 · 맥락 확인 · 응답 생성 · Skill 실행</small>
+          </div>
+          <span id="agentProcessStatus" class="agent-process-status">대기</span>
+        </div>
+        <div id="agentProcessLog" class="agent-process-log">
+          <div class="agent-process-empty">채팅을 보내면 요청 해석과 응답 생성 과정이 여기에 표시됩니다.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  </section>
+
+  <!-- 서버 로그 -->
+  <section id="serverLogsTab" class="tab-panel hidden">
+    <section class="card">
+      <div class="server-log-heading">
+        <div>
+          <h2>서버 로그</h2>
+          <small>최근 서버 실행 로그를 표시합니다.</small>
+        </div>
+        <button id="serverLogsRefreshBtn" type="button">새로고침</button>
+      </div>
+      <pre id="serverLogsOutput" class="server-log-output">로그 불러오는 중...</pre>
+    </section>
+  </section>
+
+  <!-- 허용 기기 / mTLS 인증서 관리 -->
+  <section id="devicesTab" class="tab-panel hidden">
+    <section class="card">
+      <h2>NOVA 앱</h2>
+      <p class="muted">
+        별도 인증서 설치 없이 NOVA에 접속하는 모바일 앱입니다.
+        다운로드 파일은 로그인된 NOVA 기기에서만 받을 수 있습니다.
+      </p>
+      <div class="app-build-grid">
+        <article class="app-build-item">
+          <div>
+            <strong>Android</strong>
+            <small id="androidAppBuildStatus">빌드 상태 확인 중...</small>
+          </div>
+          <a id="androidAppDownload"
+             class="device-download-button app-download-button disabled"
+             aria-disabled="true">APK 준비 중</a>
+        </article>
+        <article class="app-build-item">
+          <div>
+            <strong>iPad / iPhone</strong>
+            <small id="iosAppBuildStatus">빌드 상태 확인 중...</small>
+          </div>
+          <a id="iosAppDownload"
+             class="device-download-button app-download-button disabled"
+             aria-disabled="true">IPA 준비 중</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>허용 기기</h2>
+      <p class="muted">
+        등록된 기기만 NOVA TLS 인증을 통과할 수 있습니다. 인증서는 기기마다 별도로 발급되며,
+        폐기하면 해당 기기는 로그인 화면에도 접근할 수 없습니다.
+      </p>
+
+      <div class="device-register-form">
+        <input id="deviceName" maxlength="80" placeholder="기기 이름 · 예: Android device">
+        <select id="devicePlatform">
+          <option value="windows">Windows</option>
+          <option value="android">Android</option>
+          <option value="ios_ipados">iPhone / iPad</option>
+          <option value="macos">macOS</option>
+          <option value="other">기타</option>
+        </select>
+        <button id="deviceRegisterBtn" type="button">새 기기 등록</button>
+      </div>
+      <small id="deviceRegisterAction" class="api-key-action"></small>
+
+      <div id="deviceIssuedResult" class="device-issued hidden"></div>
+      <div id="deviceList" class="device-list">기기 목록 불러오는 중...</div>
+    </section>
+  </section>
+
+</main>
+
+<script type="module" src="/static/js/app_update.js?v=2"></script>
+<script type="module" src="/static/js/dashboard.js?v=18"></script>
+<script type="module" src="/static/js/tab_navigation.js?v=1"></script>
+<script type="module" src="/static/js/server_logs.js?v=2"></script>
+<script type="module" src="/static/js/device_settings.js?v=3"></script>
+</body>
+</html>

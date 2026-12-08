@@ -1,0 +1,68 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+.secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.srl
+
+# Runtime state
+data/
+*.db
+*.db-shm
+*.db-wal
+*.pid
+*.log
+logs/
+
+# Local binaries / generated build output
+bin/
+build/
+dist/
+artifacts/
+*.apk
+*.ipa
+*.dmg
+*.msi
+*.exe
+*.AppImage
+*.tar.gz
+
+# Caddy runtime/private material
+caddy/mtls/
+caddy/*.log
+caddy/Caddyfile
+caddy/crontab.txt
+caddy/Caddyfile.pre-*
+caddy/autosave.json
+
+# Mobile/native local state
+mobile/**/node_modules/
+mobile/**/.gradle/
+mobile/**/DerivedData/
+mobile/**/Pods/
+mobile/**/secure/
+mobile/**/local.properties
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+*~

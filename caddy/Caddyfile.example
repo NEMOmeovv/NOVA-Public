@@ -1,0 +1,46 @@
+{
+    https_port 8443
+    auto_https disable_redirects
+    admin 127.0.0.1:2019
+}
+
+{$NOVA_PUBLIC_HOST} {
+    tls {
+        # Replace or configure the DNS provider used by your deployment.
+        dns duckdns {env.DUCKDNS_API_TOKEN}
+        client_auth {
+            mode require_and_verify
+            trust_pool file {$NOVA_ROOT}/caddy/mtls/nova_device_ca.crt
+            verifier leaf {
+                file {$NOVA_ROOT}/caddy/mtls/allowed_clients.pem
+            }
+        }
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+
+    @deploy_api path /api/app-builds/deploy/*
+    respond @deploy_api 404
+
+    reverse_proxy 127.0.0.1:8765
+}
+
+http://{$NOVA_BRIDGE_BIND_HOST}:8766 {
+    @bridge {
+        remote_ip {$NOVA_WINDOWS_HOST}
+        path /api/bridge/* /api/app-builds/deploy/*
+    }
+
+    handle @bridge {
+        reverse_proxy 127.0.0.1:8765
+    }
+
+    respond 403
+}

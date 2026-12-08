@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>LUCID</title>
+  <link rel="stylesheet" href="/static/css/common.css?v=4">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v=21">
+  <link rel="stylesheet" href="/static/css/lucid.css?v=13">
+  <link rel="stylesheet" href="/static/css/unified-theme.css?v=1">
+</head>
+<body>
+<main class="dashboard project-dashboard lucid-dashboard">
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-symbol nova-symbol" aria-hidden="true">
+        <span class="nova-symbol-core">N</span>
+        <span class="nova-symbol-orbit"></span>
+      </span>
+      <nav class="project-switcher" aria-label="프로젝트 전환">
+        <a class="project-link" href="/">NOVA</a>
+        <a class="project-link active" href="/lucid" aria-current="page">LUCID</a>
+        <a class="project-link" href="/atlas">ATLAS</a>
+        <a class="project-link" href="/echo">ECHO</a>
+        <a class="project-link" href="/calendar">CALENDAR</a>
+      </nav>
+    </div>
+    <button id="logoutBtn" type="button">로그아웃</button>
+  </header>
+
+  <nav class="tabs lucid-nav" aria-label="LUCID 화면">
+    <button class="tab-button lucid-nav-btn active" type="button" data-lucid-view="documents">문서</button>
+    <button class="tab-button lucid-nav-btn" type="button" data-lucid-view="ai">AI 작성</button>
+    <button class="tab-button lucid-nav-btn" type="button" data-lucid-view="graph">그래프</button>
+    <button class="tab-button lucid-nav-btn" type="button" data-lucid-view="sync">동기화</button>
+  </nav>
+
+  <div class="lucid-status-strip">
+    <span id="lucidVaultBadge">Vault 확인 중...</span>
+    <span id="lucidSyncBadge">GitHub 확인 중...</span>
+  </div>
+
+  <section id="lucidDocumentsView" class="lucid-view">
+    <div class="lucid-workspace">
+      <aside class="lucid-explorer">
+        <div class="explorer-heading">
+          <strong>Vault</strong>
+          <button id="lucidDocumentsRefreshBtn" class="icon-button" type="button" title="새로고침">↻</button>
+        </div>
+        <input id="lucidDocumentSearch"
+               name="lucid_document_filter"
+               type="search"
+               value=""
+               autocomplete="off"
+               autocapitalize="off"
+               spellcheck="false"
+               readonly
+               data-lpignore="true"
+               data-1p-ignore="true"
+               placeholder="문서 검색">
+        <div id="lucidDocumentTree" class="document-tree">문서 불러오는 중...</div>
+      </aside>
+
+      <section class="lucid-document-pane">
+        <header class="document-header">
+          <div>
+            <h2 id="lucidDocumentTitle">문서를 선택하십시오</h2>
+            <small id="lucidDocumentPath">왼쪽 Vault에서 파일을 선택할 수 있습니다.</small>
+          </div>
+          <button id="lucidRawToggleBtn" type="button" disabled>원문 보기</button>
+        </header>
+        <article id="lucidDocumentViewer" class="document-viewer empty-view">
+          LUCID의 Markdown 문서를 웹에서 바로 열람할 수 있습니다.
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <section id="lucidAiView" class="lucid-view hidden">
+    <section class="card lucid-ai-card">
+      <div class="section-heading">
+        <div>
+          <h2>AI 문서 작성</h2>
+          <p class="muted">
+            LLM은 문서 데이터를 JSON으로만 생성하고, NOVA가 LUCID 형식의 Markdown으로 변환합니다.
+          </p>
+        </div>
+        <span id="lucidAiProvider" class="sync-status-text"></span>
+      </div>
+
+      <div class="lucid-ai-layout">
+        <div class="lucid-ai-input-panel">
+          <label>
+            <span>생성 형식</span>
+            <select id="lucidAiFormat"></select>
+          </label>
+          <small id="lucidAiFormatHelp" class="muted"></small>
+
+          <label>
+            <span>정리할 내용</span>
+            <textarea id="lucidAiPrompt" rows="14"
+                      placeholder="메모, 대화, 프로젝트 아이디어 등 정리할 원문을 입력하십시오."></textarea>
+          </label>
+
+          <div class="button-row lucid-ai-actions">
+            <button id="lucidAiGenerateBtn" class="primary-action" type="button">Markdown 생성</button>
+            <button id="lucidAiClearBtn" type="button">초기화</button>
+          </div>
+          <small id="lucidAiAction" class="api-key-action"></small>
+        </div>
+
+        <div class="lucid-ai-preview-panel">
+          <div class="document-header lucid-ai-preview-head">
+            <div>
+              <h2>생성 결과</h2>
+              <small id="lucidAiTarget">생성 전</small>
+            </div>
+            <button id="lucidAiSaveBtn" type="button" disabled>현재 내용 저장</button>
+          </div>
+          <textarea id="lucidAiMarkdown" class="lucid-ai-markdown"
+                    spellcheck="false"
+                    placeholder="생성된 Markdown이 여기에 표시됩니다. 저장 전에 직접 수정할 수 있습니다."></textarea>
+          <article id="lucidAiRendered" class="document-viewer lucid-ai-rendered empty-view">
+            생성된 Markdown 미리보기가 여기에 표시됩니다.
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="lucidGraphView" class="lucid-view hidden">
+    <section class="card lucid-graph-card">
+      <div class="section-heading">
+        <div>
+          <h2>Graph View</h2>
+          <small id="lucidGraphStats">그래프를 불러오는 중...</small>
+        </div>
+        <button id="lucidGraphRefreshBtn" type="button">새로고침</button>
+      </div>
+      <div class="graph-toolbar">
+        <input id="lucidGraphSearch" type="search" placeholder="노트 찾기">
+        <small>노드를 클릭하면 문서가 열립니다.</small>
+      </div>
+      <div id="lucidGraphCanvas" class="graph-canvas">
+        <svg id="lucidGraphSvg" viewBox="0 0 1000 680" role="img" aria-label="LUCID 노트 그래프"></svg>
+      </div>
+    </section>
+  </section>
+
+  <section id="lucidSyncView" class="lucid-view hidden">
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>LUCID 동기화</h2>
+          <p class="muted sync-description">
+            Raspberry Pi에서 Native Git으로 동기화합니다. 전체 비교·업로드·강제 가져오기는 수동이며,
+            NOVA 대화 로그만 안전한 자동 커밋 경로를 사용합니다.
+          </p>
+        </div>
+        <span id="lucidSyncStatus" class="sync-status-text">상태 확인 중...</span>
+      </div>
+
+      <div class="sync-action-grid">
+        <button id="lucidCompareBtn" class="sync-action-card primary-sync-action" type="button">
+          <strong>전체 동기화</strong>
+          <span>로컬과 원격 변경을 비교하고 유지할 버전을 직접 선택합니다.</span>
+        </button>
+
+        <button id="lucidPushBtn" class="sync-action-card" type="button">
+          <strong>전체 업로드</strong>
+          <span>현재 Pi의 LUCID Vault 상태를 GitHub에 하나의 커밋으로 반영합니다.</span>
+        </button>
+
+        <button id="lucidPullBtn" class="sync-action-card danger-sync-action" type="button">
+          <strong>전체 가져오기</strong>
+          <span>GitHub 최신 Vault를 이 기기에 강제로 적용합니다. 로컬 전용 변경은 삭제됩니다.</span>
+        </button>
+      </div>
+
+      <div id="lucidSyncAction" class="sync-action-message"></div>
+    </section>
+
+    <section id="lucidComparePanel" class="card hidden">
+      <div class="section-heading">
+        <div>
+          <h2>변경 사항 비교</h2>
+          <small id="lucidCompareSummary"></small>
+        </div>
+        <button id="lucidApplySyncBtn" class="primary-action" type="button">선택 적용</button>
+      </div>
+      <div id="lucidCompareList" class="compare-list"></div>
+    </section>
+
+    <details class="card lucid-settings-card">
+      <summary>GitHub 연결 설정</summary>
+      <div class="form-stack">
+        <small id="lucidConfiguredPath">현재 경로: 확인 중...</small>
+        <small>Pi는 Native Git 자격증명을 우선 사용합니다. Token 입력은 호환용 보조 인증입니다.</small>
+        <input id="lucidGithubToken" type="password" autocomplete="off"
+               placeholder="GitHub Token · 호환용 보조 인증">
+        <div class="button-row">
+          <button id="lucidTestBtn" type="button">로컬 Vault 확인</button>
+          <button id="lucidGithubTokenSaveBtn" type="button">Token 저장</button>
+          <button id="lucidGithubTokenTestBtn" type="button">GitHub 확인</button>
+          <button id="lucidGithubTokenClearBtn" type="button">Token 삭제</button>
+        </div>
+        <small id="lucidAction"></small>
+      </div>
+    </details>
+  </section>
+</main>
+
+<script type="module" src="/static/js/app_update.js?v=2"></script>
+<script type="module" src="/static/js/lucid_settings.js?v=15"></script>
+</body>
+</html>

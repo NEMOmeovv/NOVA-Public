@@ -1,0 +1,1671 @@
+
+
+
+/* Dashboard 전용 레이아웃
+ * 카드 간격, 채팅창 높이, 예약 목록 모양은 이 파일에서 수정합니다.
+ */
+
+.dashboard {
+  width: calc(100% - 40px);
+  max-width: 760px;
+  margin: 50px auto;
+}
+
+/* Project pages use the exact same 760px shell as the NOVA dashboard. */
+.project-dashboard {
+  width: calc(100% - 40px);
+  max-width: 760px;
+  margin: 50px auto;
+}
+
+.project-dashboard > .topbar,
+.project-dashboard > .tabs {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.project-dashboard > .tabs {
+  margin-bottom: 16px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.topbar h1 {
+  margin: 0;
+}
+
+.brand-row {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 프로젝트 전환은 모든 화면에서 NOVA → LUCID → ATLAS → ECHO 한 줄을 유지합니다. */
+.project-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, 76px);
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.project-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #202020 0%, #181818 100%);
+  color: #b8b8b8;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.025);
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    transform 120ms ease;
+}
+
+.project-link:hover {
+  border-color: #606060;
+  background: #242424;
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.project-link.active {
+  border-color: #777;
+  background: #292929;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 0 0 1px rgba(255,255,255,0.018);
+}
+
+.pc-quick-button {
+  width: auto;
+  min-width: 66px;
+  padding: 0 11px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pc-quick-button.danger:not(:disabled) {
+  border-color: #6b4646;
+}
+
+#logoutBtn,
+#echoLogoutBtn {
+  width: auto;
+  flex: 0 0 auto;
+  min-height: 42px;
+}
+
+/* One button language across NOVA and all project pages. */
+.dashboard button {
+  min-height: 42px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.dashboard button:hover:not(:disabled) {
+  border-color: #606060;
+  background: #242424;
+}
+
+.dashboard button:active:not(:disabled) {
+  background: #2a2a2a;
+}
+
+.dashboard .icon-button,
+.dashboard .tree-file {
+  min-height: 0;
+}
+
+.project-dashboard input,
+.project-dashboard select {
+  min-height: 42px;
+}
+
+.card {
+  margin-bottom: 16px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.form-stack input,
+.form-stack textarea,
+.form-stack select {
+  width: 100%;
+  padding: 10px 12px;
+}
+
+.form-row,
+.button-row,
+.chat-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.form-row > * {
+  flex: 1;
+}
+
+.button-row {
+  margin-top: 10px;
+}
+
+.reasoning-control {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.reasoning-control-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.reasoning-control-heading label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reasoning-control-heading strong {
+  font-size: 12px;
+}
+
+.reasoning-control input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+
+.reasoning-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.reasoning-labels span:nth-child(2),
+.reasoning-labels span:nth-child(3) {
+  text-align: center;
+}
+
+.reasoning-labels span:last-child {
+  text-align: right;
+}
+
+.reasoning-control > small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  margin: 14px 0;
+}
+
+.msg {
+  max-width: 82%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--user-message);
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+
+.chat-input-shell {
+  position: relative;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.chat-row textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.slash-command-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 40;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.slash-command-menu.hidden {
+  display: none;
+}
+
+.slash-command-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.slash-command-item:hover,
+.slash-command-item.active {
+  background: rgba(255,255,255,0.07);
+}
+
+.slash-command-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slash-command-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.slash-command-description {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.slash-command-badge {
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.slash-command-empty {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chat-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.8fr);
+  gap: 14px;
+  align-items: stretch;
+  margin-top: 14px;
+}
+
+.chat-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-workspace .chat-log {
+  flex: 1;
+  min-height: 280px;
+  margin: 0 0 14px;
+}
+
+.agent-process-panel {
+  min-width: 0;
+  height: 100%;
+  min-height: 360px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.agent-process-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.agent-process-heading > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.agent-process-heading strong {
+  font-size: 13px;
+}
+
+.agent-process-heading small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.agent-process-status {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.agent-process-status.active {
+  color: var(--text);
+}
+
+.agent-process-status.done {
+  color: var(--text);
+  opacity: 0.82;
+}
+
+.agent-process-status.error {
+  color: #ff8f8f;
+  border-color: rgba(255, 143, 143, 0.4);
+}
+
+.agent-process-log {
+  flex: 1;
+  min-height: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0d0d0d;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.agent-process-empty {
+  margin: auto 0;
+  padding: 16px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.agent-process-item {
+  position: relative;
+  padding: 0 0 0 13px;
+  border: 0;
+  background: transparent;
+  line-height: 1.5;
+}
+
+.agent-process-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.agent-process-item.running::before {
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.08);
+}
+
+.agent-process-item.success::before {
+  background: #8fd5a6;
+}
+
+.agent-process-item.failure::before {
+  background: #ff8f8f;
+}
+
+.agent-process-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.agent-process-detail {
+  display: block;
+  margin-top: 2px;
+  padding-left: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 860px) {
+  .chat-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-process-panel {
+    min-height: 230px;
+  }
+
+  .agent-process-log {
+    max-height: 300px;
+  }
+}
+
+details {
+  margin-top: 14px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.memory-list,
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.memory-item,
+.schedule-item {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  line-height: 1.45;
+}
+
+.schedule-item.off {
+  opacity: 0.62;
+}
+
+.memory-meta {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.memory-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.schedule-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.schedule-actions button {
+  padding: 7px 10px;
+}
+
+.schedule-workflow-editor {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.schedule-workflow-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.schedule-workflow-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.schedule-workflow-heading small {
+  color: var(--muted);
+}
+
+.schedule-workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.schedule-workflow-empty {
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.schedule-workflow-step {
+  display: grid;
+  grid-template-columns: 28px minmax(145px, 0.8fr) minmax(0, 1.6fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+}
+
+.schedule-workflow-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #2b2b2b;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.schedule-workflow-step select,
+.schedule-workflow-step input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+}
+
+.schedule-workflow-step-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.schedule-workflow-step-actions button {
+  min-width: 36px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 8px;
+}
+
+.schedule-workflow-preview {
+  margin: 9px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #151515;
+}
+
+.schedule-workflow-preview strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.schedule-workflow-preview ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.schedule-workflow-preview li + li {
+  margin-top: 4px;
+}
+
+@media (max-width: 620px) {
+  .schedule-workflow-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .schedule-workflow-step input,
+  .schedule-workflow-step .schedule-workflow-step-actions {
+    grid-column: 2;
+  }
+
+  .schedule-workflow-step-actions {
+    justify-content: flex-end;
+  }
+}
+
+pre {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--panel-deep);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 560px) {
+  .dashboard {
+    width: min(100% - 24px, 760px);
+    margin: 24px auto;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* 상단 탭                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-button {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  line-height: 1;
+}
+
+.tab-button.active {
+  color: var(--text);
+  border-color: #666;
+}
+
+.pc-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.pc-tab-actions .pc-quick-button {
+  height: 42px;
+}
+
+.tab-panel {
+  display: block;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* 서버 로그                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.server-log-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.server-log-heading h2 {
+  margin-bottom: 4px;
+}
+
+.server-log-output {
+  max-height: 620px;
+  margin-top: 14px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* -------------------------------------------------------------------------- */
+/* API 설정                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.api-key-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.api-key-item {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.api-key-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.key-status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.key-status.configured,
+.key-status.valid {
+  color: #b7e6b7;
+}
+
+.key-status.error {
+  color: #ff9b9b;
+}
+
+.api-key-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.api-key-row input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+}
+
+.api-key-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: stretch;
+}
+
+.api-key-actions button {
+  height: 42px;
+  white-space: nowrap;
+}
+
+.api-key-row.naver-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  grid-template-columns: none;
+}
+
+.api-key-action {
+  display: block;
+  min-height: 18px;
+  margin-top: 6px;
+}
+
+.api-key-action.valid {
+  color: #8fe29a;
+}
+
+.api-key-action.error {
+  color: #ff9b9b;
+}
+
+
+@media (max-width: 560px) {
+  /* 모바일 상단 탭은 스크롤하지 않고 현재 탭 수만큼 화면 폭을 균등 분배합니다. */
+  .tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 5px;
+    overflow-x: visible;
+    overscroll-behavior-x: auto;
+  }
+
+  .tab-button {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 3px;
+    font-size: clamp(12px, 3.55vw, 15px);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .api-key-row {
+    grid-template-columns: 1fr;
+  }
+
+  .naver-credentials {
+    grid-template-columns: 1fr;
+  }
+
+  .api-key-actions {
+    flex-direction: column;
+  }
+
+  .api-key-row button,
+  .api-key-actions button {
+    width: 100%;
+  }
+}
+
+
+
+
+
+/* -------------------------------------------------------------------------- */
+/* NOVA Identity / Persona                                                    */
+/* -------------------------------------------------------------------------- */
+
+.nova-identity-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.nova-identity-hero {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 188px;
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 13% 50%, rgba(255,255,255,0.06), transparent 31%),
+    linear-gradient(135deg, rgba(255,255,255,0.018), transparent 60%);
+}
+
+.nova-avatar-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,0.12), transparent 38%),
+    var(--panel-deep);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nova-avatar-core {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255,255,255,0.26);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.055);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.nova-avatar-ring {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(255,255,255,0.17);
+  border-radius: 50%;
+}
+
+.nova-avatar-ring.ring-a {
+  width: 103px;
+  height: 43px;
+  transform: rotate(-24deg);
+}
+
+.nova-avatar-ring.ring-b {
+  width: 82px;
+  height: 82px;
+  transform: rotate(38deg);
+}
+
+.nova-avatar-ring.ring-a::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 9px rgba(255,255,255,0.55);
+}
+
+.nova-online-dot {
+  position: absolute;
+  z-index: 4;
+  right: 13px;
+  bottom: 13px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--panel-deep);
+  border-radius: 50%;
+  background: #8fe29a;
+}
+
+.nova-identity-copy {
+  min-width: 0;
+}
+
+.nova-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.nova-identity-copy h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+.nova-identity-copy p {
+  max-width: 470px;
+  margin: 10px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.nova-identity-status {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nova-identity-status span,
+.nova-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.025);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.nova-persona-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.nova-persona-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 146px;
+  padding: 16px;
+  background: var(--panel);
+}
+
+.nova-persona-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nova-persona-heading strong {
+  font-size: 14px;
+}
+
+.nova-persona-item p {
+  margin: 9px 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.persona-preview-button {
+  width: 100%;
+  margin-top: auto;
+  min-height: 37px;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.nova-app-icon-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.nova-app-icon-row p {
+  margin: 9px 0 14px;
+}
+
+.nova-mini-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--panel-deep);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    gap: 8px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .tab-button {
+    width: 100%;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .pc-tab-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-left: 0;
+    gap: 8px;
+  }
+
+  .pc-tab-actions .pc-quick-button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brand-row {
+    gap: 7px;
+  }
+
+  .project-switcher {
+    width: min(232px, 100%);
+    grid-template-columns: repeat(4, minmax(48px, 1fr));
+    gap: 5px;
+    overflow-x: hidden;
+  }
+
+  .project-link {
+    width: auto;
+    height: 36px;
+    min-height: 36px;
+    min-width: 0;
+    padding: 0 3px;
+    font-size: clamp(10px, 3vw, 12px);
+  }
+
+  #logoutBtn,
+  #echoLogoutBtn {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .nova-identity-hero {
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 16px;
+    min-height: 146px;
+    padding: 18px;
+  }
+
+  .nova-avatar-preview {
+    width: 88px;
+    height: 88px;
+    border-radius: 24px;
+  }
+
+  .nova-avatar-core {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    font-size: 20px;
+  }
+
+  .nova-avatar-ring.ring-a {
+    width: 72px;
+    height: 31px;
+  }
+
+  .nova-avatar-ring.ring-b {
+    width: 59px;
+    height: 59px;
+  }
+
+  .nova-online-dot {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .nova-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .nova-identity-copy h2 {
+    font-size: 24px;
+  }
+
+  .nova-identity-copy p {
+    margin: 7px 0 10px;
+    font-size: 12px;
+  }
+
+  .nova-identity-status {
+    gap: 5px;
+  }
+
+  .nova-identity-status span {
+    min-height: 22px;
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+
+  .nova-persona-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-persona-item {
+    min-height: 124px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar .brand-symbol {
+    display: none;
+  }
+
+  .brand-row {
+    gap: 0;
+  }
+
+  .project-switcher {
+    width: min(224px, 100%);
+    grid-template-columns: repeat(4, minmax(46px, 1fr));
+    gap: 4px;
+  }
+
+  .project-link {
+    font-size: 10px;
+  }
+
+  #logoutBtn,
+  #echoLogoutBtn {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .nova-identity-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .nova-identity-status {
+    justify-content: center;
+  }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* NOVA Avatar Interface                                                      */
+/* -------------------------------------------------------------------------- */
+
+.nova-avatar-card {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.nova-avatar-stage {
+  position: relative;
+  min-height: 320px;
+  border-right: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,0.025), transparent 55%),
+    var(--panel-deep);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nova-avatar-stage::before,
+.nova-avatar-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nova-avatar-stage::before {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent 92%);
+}
+
+.nova-avatar-stage::after {
+  inset: auto 14% 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  box-shadow: 0 -72px 0 rgba(255,255,255,0.035);
+}
+
+.nova-avatar-placeholder {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  width: 164px;
+  height: 224px;
+  transform: translateX(-50%);
+  opacity: 0.72;
+}
+
+.nova-avatar-head {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 78px;
+  height: 86px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255,255,255,0.32);
+  border-radius: 46% 46% 42% 42% / 40% 40% 54% 54%;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255,255,255,0.09), transparent 58%),
+    rgba(255,255,255,0.018);
+  box-shadow:
+    inset 0 0 22px rgba(255,255,255,0.025),
+    0 0 26px rgba(255,255,255,0.025);
+}
+
+.nova-avatar-head::before,
+.nova-avatar-head::after {
+  content: "";
+  position: absolute;
+  top: 41px;
+  width: 8px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.46);
+  box-shadow: 0 0 8px rgba(255,255,255,0.22);
+}
+
+.nova-avatar-head::before {
+  left: 22px;
+}
+
+.nova-avatar-head::after {
+  right: 22px;
+}
+
+.nova-avatar-body {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 158px;
+  height: 136px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255,255,255,0.26);
+  border-bottom: 0;
+  border-radius: 48% 48% 0 0 / 34% 34% 0 0;
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.08) 50%, transparent 50.5%),
+    radial-gradient(circle at 50% 12%, rgba(255,255,255,0.08), transparent 38%);
+}
+
+.nova-avatar-body::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 28px;
+  height: 28px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.02);
+}
+
+.nova-avatar-orbit {
+  position: absolute;
+  left: 50%;
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 50%;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.nova-avatar-orbit.orbit-a {
+  top: 66px;
+  width: 202px;
+  height: 84px;
+  transform: translateX(-50%) rotate(-18deg);
+}
+
+.nova-avatar-orbit.orbit-b {
+  top: 86px;
+  width: 170px;
+  height: 170px;
+  transform: translateX(-50%) rotate(34deg);
+}
+
+.nova-avatar-scanline {
+  position: absolute;
+  z-index: 3;
+  left: 8%;
+  right: 8%;
+  top: 32%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  opacity: 0.45;
+  animation: nova-avatar-scan 5.5s ease-in-out infinite;
+}
+
+@keyframes nova-avatar-scan {
+  0%, 100% { transform: translateY(-54px); opacity: 0.15; }
+  50% { transform: translateY(132px); opacity: 0.5; }
+}
+
+.nova-avatar-stage-label {
+  position: absolute;
+  z-index: 5;
+  left: 14px;
+  right: 14px;
+  bottom: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nova-avatar-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #8fe29a;
+  box-shadow: 0 0 8px rgba(143,226,154,0.55);
+}
+
+.nova-avatar-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.nova-avatar-console h2 {
+  margin: 4px 0 0;
+  font-size: 30px;
+}
+
+.nova-avatar-description {
+  max-width: 560px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nova-avatar-state-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.nova-avatar-state {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.nova-avatar-state span,
+.nova-avatar-state strong {
+  display: block;
+}
+
+.nova-avatar-state span {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.nova-avatar-state strong {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nova-avatar-capabilities {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nova-avatar-capabilities span {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10px;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease,
+    opacity 120ms ease;
+}
+
+.nova-avatar-capabilities span.active {
+  color: var(--text);
+  border-color: var(--input-border);
+  background: rgba(255,255,255,0.07);
+}
+
+.nova-avatar-stage[data-nova-state="thinking"] .nova-avatar-status-dot {
+  animation: nova-status-pulse 0.9s ease-in-out infinite;
+}
+
+.nova-avatar-stage[data-nova-state="thinking"] .nova-avatar-scanline {
+  animation-duration: 1.8s;
+}
+
+.nova-avatar-stage[data-nova-state="alert"] .nova-avatar-status-dot {
+  animation: nova-status-alert 0.55s steps(2, end) infinite;
+}
+
+@keyframes nova-status-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes nova-status-alert {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@media (max-width: 680px) {
+  .nova-avatar-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-avatar-stage {
+    min-height: 250px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nova-avatar-placeholder {
+    bottom: 42px;
+    width: 142px;
+    height: 184px;
+  }
+
+  .nova-avatar-head {
+    width: 66px;
+    height: 74px;
+  }
+
+  .nova-avatar-body {
+    width: 136px;
+    height: 112px;
+  }
+
+  .nova-avatar-orbit.orbit-a {
+    top: 46px;
+    width: 174px;
+    height: 72px;
+  }
+
+  .nova-avatar-orbit.orbit-b {
+    top: 62px;
+    width: 146px;
+    height: 146px;
+  }
+
+  .nova-avatar-console {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nova-avatar-state-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nova-avatar-console h2 {
+    font-size: 24px;
+  }
+}

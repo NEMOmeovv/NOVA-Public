@@ -1,0 +1,3 @@
+@reboot sleep 10 && cd /path/to/NOVA && ./start.sh >> nova.log 2>&1
+@reboot sleep 15 && cd /path/to/NOVA && ./start_caddy.sh >> caddy/caddy.log 2>&1
+*/5 * * * * cd /path/to/NOVA && /usr/bin/python3 duckdns_update.py >> caddy/duckdns.log 2>&1

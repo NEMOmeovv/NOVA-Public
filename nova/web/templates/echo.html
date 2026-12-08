@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ECHO · NOVA</title>
+  <link rel="stylesheet" href="/static/css/common.css?v=4">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v=21">
+  <link rel="stylesheet" href="/static/css/echo.css?v=6">
+  <link rel="stylesheet" href="/static/css/unified-theme.css?v=1">
+</head>
+<body>
+<main class="dashboard project-dashboard echo-dashboard">
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-symbol nova-symbol" aria-hidden="true">
+        <span class="nova-symbol-core">E</span>
+        <span class="nova-symbol-orbit"></span>
+      </span>
+      <nav class="project-switcher" aria-label="프로젝트 전환">
+        <a class="project-link" href="/">NOVA</a>
+        <a class="project-link" href="/lucid">LUCID</a>
+        <a class="project-link" href="/atlas">ATLAS</a>
+        <a class="project-link active" href="/echo" aria-current="page">ECHO</a>
+        <a class="project-link" href="/calendar">CALENDAR</a>
+      </nav>
+    </div>
+    <button type="button" id="echoLogoutBtn">로그아웃</button>
+  </header>
+
+  <nav class="tabs" aria-label="ECHO 기능">
+    <button class="tab-button active" type="button" data-echo-tab="browser">브라우저</button>
+    <button class="tab-button" type="button" data-echo-tab="connection">연결 · 인증서</button>
+  </nav>
+
+  <section class="echo-panel" id="echoBrowserPanel">
+    <div class="echo-toolbar">
+      <div>
+        <h2>ECHO Web Workspace</h2>
+        <small>Raspberry Pi의 독립 Chromium 브라우저입니다. ECHO가 브라우저 런타임과 프로필을 관리합니다.</small>
+      </div>
+      <div class="echo-toolbar-actions">
+        <span class="echo-indicator" id="echoStatus">연결 확인 중</span>
+        <button type="button" id="echoReloadBtn">화면 다시 연결</button>
+      </div>
+    </div>
+    <iframe
+      id="echoWorkspace"
+      class="echo-workspace-frame"
+      title="ECHO Web Workspace"
+      src="/echo/workspace/"
+      referrerpolicy="same-origin"
+      allow="clipboard-read; clipboard-write"
+      loading="eager">
+    </iframe>
+    <section class="card echo-shared-tabs">
+      <div class="echo-toolbar-actions">
+        <h2>선택한 ECHO 프로필 · 기기별 열린 탭</h2>
+        <button type="button" id="echoSharedRefresh">탭 목록 새로고침</button>
+      </div>
+      <p class="muted">ECHO 앱 마이페이지에서 추가한 프로필 이름별로 탭을 분리합니다. Google 이메일 주소는 이름으로만 사용하며, Google 계정 로그인을 요구하지 않습니다. NOVA Chromium은 연결한 프로필에만 탭을 동기화합니다.</p>
+      <div id="echoSharedStatus" role="status">탭 목록 확인 중…</div>
+      <div id="echoSharedList" class="echo-synced-list"></div>
+    </section>
+  </section>
+
+  <section class="echo-panel hidden" id="echoConnectionPanel">
+    <section class="card">
+      <h2>기기 인증서 발급 · 등록</h2>
+      <p class="muted">
+        Android ECHO는 기존 NOVA 웹과 동일한 기기 인증서(mTLS)를 사용합니다.
+        이미 NOVA에 로그인하고 접근 허가를 받은 기기에서 새 기기 인증서를 발급하십시오.
+        Google 프로필 이름은 기기 인증서를 대체하지 않습니다.
+      </p>
+      <form id="echoDeviceForm" class="echo-cert-form">
+        <label for="echoDeviceName">새 기기 이름</label>
+        <input id="echoDeviceName" required maxlength="80" autocomplete="off"
+               placeholder="예: ECHO Android device">
+        <label for="echoDevicePlatform">기기 종류</label>
+        <select id="echoDevicePlatform">
+          <option value="android">Android</option>
+          <option value="ios_ipados">iPhone / iPad</option>
+          <option value="windows">Windows</option>
+          <option value="macos">macOS</option>
+        </select>
+        <button class="primary-action" id="echoDeviceIssueBtn" type="submit">NOVA 인증서 발급</button>
+        <small id="echoDeviceFeedback" role="status"></small>
+      </form>
+      <div class="echo-issued hidden" id="echoIssued">
+        <strong>기기 인증서가 발급되었습니다.</strong>
+        <p class="muted">암호는 발급 시 한 번만 표시됩니다. 인증서 파일과 암호를 안전하게 보관하십시오.</p>
+        <div>파일: <code id="echoIssuedFile"></code></div>
+        <div>인증서 암호: <code id="echoIssuedPassword"></code></div>
+        <a id="echoCertificateDownload" class="echo-download-link" href="#" download>인증서 다운로드</a>
+      </div>
+      <p class="muted">
+        Android에서 다운로드한 .p12 파일을 기기의 인증서 저장소에 설치한 다음,
+        ECHO 앱의 <strong>마이페이지 → 프로필 추가 · NOVA 연결</strong>을 이용하십시오.
+        새 기기 자체에 NOVA 인증서가 없다면 이미 승인된 기기에서 이 화면을 열고 발급해야 합니다.
+      </p>
+      <a class="echo-settings-link" href="/?tab=devicesTab">NOVA 전체 기기 관리 및 인증서 폐기·재발급</a>
+    </section>
+
+    <section class="card">
+      <h2>ECHO 프로필 · NOVA 동기화</h2>
+      <p class="muted">Google 이메일 주소를 프로필 이름으로만 사용합니다. Google 로그인이나 OAuth 등록은 필요하지 않습니다. NOVA 기기 인증서와 소유자 승인으로 동기화 접근을 보호합니다.</p>
+      <form id="echoPairForm" class="echo-cert-form">
+        <label for="echoPairCode">기기 연결 코드</label>
+        <input id="echoPairCode" placeholder="ECHO에서 발급한 8자리 코드" maxlength="8" required>
+        <button type="submit" id="echoPairApproveBtn">이 ECHO 기기의 동기화 승인</button>
+        <small id="echoPairFeedback" role="status"></small>
+      </form>
+      <p class="muted">새 기기에서 동기화를 처음 사용할 때 한 번 승인하십시오. Google 이메일은 인증 정보가 아니며, 승인된 NOVA 기기만 탭을 공유합니다.</p>
+      <form id="echoProfileBindForm" class="echo-cert-form">
+        <label for="echoProfileSelect">NOVA 브라우저 프로필</label>
+        <select id="echoProfileSelect" required>
+          <option value="">연결된 프로필 불러오는 중…</option>
+        </select>
+        <button type="submit">선택한 프로필에 NOVA 브라우저 연결</button>
+        <small id="echoProfileFeedback" role="status"></small>
+      </form>
+      <button type="button" id="echoProfileUnbindBtn">NOVA 브라우저 프로필 연결 해제</button>
+      <p class="muted">단일 Chromium 브라우저가 다른 프로필의 탭이나 쿠키를 자동 격리하지는 않습니다. 프로필을 바꾸려면 열려 있는 NOVA Chromium 웹 탭을 먼저 정리해야 합니다.</p>
+      <div id="echoSyncState" class="echo-connection-status">연결 상태 확인 중…</div>
+      <button type="button" id="echoConnectionRefresh">연결 상태 갱신</button>
+    </section>
+    <section class="card">
+      <h2>Google 계정 연동 · 검증된 계정별 동기화</h2>
+      <p class="muted">ECHO Android 마이페이지 → Google 계정 추가에서 인증한 계정만 이곳에 나타납니다. 로그인은 Google의 공식 계정 선택 화면에서 진행되며, 서로 다른 계정의 탭은 공유하지 않습니다.</p>
+      <form id="echoVerifiedGoogleBindForm" class="echo-cert-form">
+        <label for="echoVerifiedGoogleSelect">NOVA Chromium과 연결할 Google 계정</label>
+        <select id="echoVerifiedGoogleSelect" required><option value="">검증된 계정 불러오는 중…</option></select>
+        <button type="submit">선택한 Google 계정에 NOVA 브라우저 연결</button>
+      </form>
+      <button id="echoVerifiedGoogleUnbind" type="button">NOVA 브라우저 Google 계정 연결 해제</button>
+      <small id="echoVerifiedGoogleStatus" role="status"></small>
+      <div id="echoVerifiedGoogleTabs" class="echo-synced-list"></div>
+      <p class="muted">NOVA Chromium의 사이트 쿠키는 연결된 Google 계정 저장소에만 보관됩니다. 기존 웹페이지가 열려 있으면 계정 변경을 거부하므로 해당 탭을 먼저 닫아 주세요.</p>
+    </section>
+    <section class="card">
+      <h2>Google 로그인 준비 · OAuth 웹 클라이언트 등록</h2>
+      <p class="muted">ECHO의 다음 버전부터 Google 공식 계정 로그인과 계정별 쿠키 저장소 분리를 지원합니다. Google Cloud에서 웹 애플리케이션 OAuth 클라이언트를 발급한 후 이곳에 등록하십시오. 현재 설치된 ECHO 앱의 기존 프로필 기능은 그대로 작동합니다.</p>
+      <p class="muted">승인된 리디렉션 URI: <code>https://nova.example.com:5074/api/echo-sync/v2/oauth/callback</code></p>
+      <form id="echoOAuthPreparationForm" class="echo-cert-form" autocomplete="off">
+        <label for="echoOauthSetupClientId">Google Client ID</label>
+        <input id="echoOauthSetupClientId" type="text" autocomplete="off"
+               spellcheck="false" placeholder="123456789-...apps.googleusercontent.com" required>
+        <label for="echoOauthSetupSecret">Google Client Secret</label>
+        <input id="echoOauthSetupSecret" type="password" autocomplete="new-password"
+               placeholder="GOCSPX-..." required>
+        <button type="submit" id="echoOauthSetupSave">비공개 NOVA 서버에 저장</button>
+        <small id="echoOauthSetupStatus" role="status"></small>
+      </form>
+      <p class="muted">Secret은 NOVA 서버의 비공개 파일에 저장되며, 저장 후 화면에 다시 표시되지 않습니다. Google 로그인은 다음 Android 시험판 배포 전까지 활성화된 상태로 간주하지 마십시오.</p>
+    </section>
+  </section>
+</main>
+<script type="module" src="/static/js/echo.js?v=4"></script>
+<script type="module" src="/static/js/echo-oauth-preparation.js?v=1"></script>
+<script type="module" src="/static/js/echo-google-verified.js?v=1"></script>
+</body>
+</html>

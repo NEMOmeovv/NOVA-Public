@@ -1,0 +1,66 @@
+name: Build NOVA iPad
+
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: iOS / iPadOS unsigned build
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    env:
+      NOVA_MOBILE_SERVER_URL: https://nova.invalid
+      NOVA_IOS_ALLOW_PLACEHOLDER_IDENTITY: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate build configuration
+        shell: bash
+        run: |
+          if [[ -z "$NOVA_MOBILE_SERVER_URL" ]]; then
+            echo "::error::Repository variable NOVA_MOBILE_SERVER_URL is not configured."
+            exit 1
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned iOS / iPadOS IPA
+        working-directory: mobile
+        run: bash scripts/build-ios-unsigned.sh
+
+      - name: Read build metadata
+        id: meta
+        working-directory: mobile
+        shell: bash
+        run: |
+          VERSION="$(python3 -c 'import json; print(json.load(open("../release/manifest.json"))["version"])')"
+          BUILD="$(python3 -c 'import json; print(json.load(open("../release/manifest.json"))["builds"]["ios-ipados"]["build"])')"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-${{ steps.meta.outputs.version }}-ios-ipados-build${{ steps.meta.outputs.build }}-unsigned
+          path: |
+            mobile/dist/*.ipa
+            mobile/dist/ios-build-info.json
+          retention-days: 1
+          if-no-files-found: error

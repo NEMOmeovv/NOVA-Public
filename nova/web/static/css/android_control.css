@@ -1,0 +1,24 @@
+/* NOVA Android actuator controls — shared web/mobile layout */
+#androidControlTab .android-control-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+#androidControlTab .android-control-line > label { font-weight: 600; }
+#androidControlTab select { flex: 1 1 140px; min-width: 130px; }
+#androidControlTab input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  accent-color: var(--accent, #83c8c9);
+}
+#androidControlTab .card { margin-bottom: 16px; }
+#androidNativeSettings[hidden] { display: none !important; }
+#androidControlMessage { white-space: pre-wrap; }
+@media (max-width: 680px) {
+  #androidControlTab .android-control-line { align-items: stretch; flex-direction: column; }
+  #androidControlTab .android-control-line input[type="checkbox"] { align-self: flex-start; }
+  #androidControlTab .android-control-line select { min-width: 100%; }
+}

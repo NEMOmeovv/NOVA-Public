@@ -1,0 +1,876 @@
+
+/* Outer width / topbar / tabs are shared with ATLAS through .project-dashboard. */
+
+.lucid-status-strip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.lucid-status-strip span {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lucid-status-strip span.ok {
+  color: #b7e6b7;
+}
+
+.lucid-status-strip span.error {
+  color: #ff9b9b;
+}
+
+.lucid-nav {
+  /* NOVA의 .tabs 레이아웃을 그대로 사용합니다. */
+}
+
+.lucid-nav-btn {
+  /* NOVA의 .tab-button 스타일을 그대로 사용합니다. */
+}
+
+.lucid-workspace {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  height: clamp(520px, calc(100dvh - 220px), 640px);
+  min-height: 520px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.lucid-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 11px;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  background: #151515;
+}
+
+.explorer-heading,
+.section-heading,
+.document-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.explorer-heading .icon-button {
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.lucid-explorer input,
+.graph-toolbar input {
+  width: 100%;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
+.document-tree {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  touch-action: pan-y;
+  font-size: 13px;
+}
+
+.document-tree::-webkit-scrollbar {
+  width: 10px;
+}
+
+.document-tree::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.document-tree::-webkit-scrollbar-thumb {
+  border: 2px solid #151515;
+  border-radius: 999px;
+  background: #555;
+}
+
+.document-tree::-webkit-scrollbar-thumb:hover {
+  background: #707070;
+}
+
+.tree-folder {
+  margin: 2px 0;
+}
+
+.tree-folder > summary {
+  padding: 5px 4px;
+  color: #d6d6d6;
+}
+
+.tree-folder-children {
+  padding-left: 12px;
+}
+
+.tree-file {
+  width: 100%;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 5px 7px;
+  margin: 1px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+}
+
+.tree-file:hover,
+.tree-file.active {
+  background: #282828;
+  color: var(--text);
+}
+
+.tree-file-icon {
+  width: 16px;
+  flex: 0 0 16px;
+  text-align: center;
+}
+
+.lucid-document-pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.document-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.document-header h2 {
+  margin: 0 0 3px;
+  font-size: 18px;
+}
+
+.document-viewer {
+  width: min(760px, calc(100% - 36px));
+  min-height: 0;
+  flex: 1;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 24px 0 44px;
+  overflow: auto;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.document-viewer.empty-view {
+  color: var(--muted);
+  padding-top: 48px;
+  text-align: center;
+}
+
+.document-viewer h1,
+.document-viewer h2,
+.document-viewer h3,
+.document-viewer h4 {
+  margin-top: 1.7em;
+  line-height: 1.3;
+}
+
+.document-viewer p {
+  margin: 0.65em 0;
+}
+
+.document-viewer blockquote {
+  margin-left: 0;
+  padding-left: 14px;
+  border-left: 3px solid #555;
+  color: var(--muted);
+}
+
+.document-viewer code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--panel-deep);
+}
+
+.document-viewer .wiki-link {
+  color: #a98bff;
+  text-decoration: none;
+}
+
+.document-viewer .wiki-link:hover {
+  text-decoration: underline;
+}
+
+.raw-document {
+  margin: 0;
+  background: transparent;
+  padding: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+}
+
+.lucid-graph-card {
+  padding: 18px;
+}
+
+.graph-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0;
+}
+
+.graph-canvas {
+  min-height: 560px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,255,255,0.035), transparent 45%),
+    var(--panel-deep);
+  overflow: hidden;
+}
+
+.graph-canvas svg {
+  width: 100%;
+  min-height: 560px;
+}
+
+.graph-edge {
+  stroke: #444;
+  stroke-width: 1.2;
+  opacity: 0.72;
+}
+
+.graph-node {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.graph-node.dimmed {
+  opacity: 0.16;
+}
+
+.graph-node circle {
+  fill: #8b6ee8;
+  stroke: #c7b7ff;
+  stroke-width: 1.3;
+}
+
+.graph-node:hover circle {
+  stroke-width: 3;
+}
+
+.graph-node text {
+  fill: #ddd;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.sync-description {
+  margin: 4px 0 0;
+}
+
+.sync-status-text {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.sync-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.sync-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  padding: 13px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+}
+
+.sync-action-card span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.primary-sync-action {
+  border-color: #8768eb;
+}
+
+.danger-sync-action {
+  border-color: #5b4a4a;
+}
+
+.sync-action-message {
+  min-height: 20px;
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.compare-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.compare-item {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.compare-heading {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.compare-heading > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.compare-status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 7px;
+  border: 1px solid #555;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status-conflict {
+  color: #ffb0b0;
+  border-color: #7c4545;
+}
+
+.status-local-newer,
+.status-local-new,
+.status-local-deleted {
+  color: #b7d9ff;
+}
+
+.status-remote-newer,
+.status-remote-new,
+.status-remote-deleted {
+  color: #c9b7ff;
+}
+
+.compare-choice {
+  min-width: 130px;
+  padding: 8px;
+}
+
+.version-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.version-pane {
+  min-width: 0;
+}
+
+.version-pane pre {
+  max-height: 320px;
+  overflow: auto;
+  margin: 7px 0 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: #0b0b0b;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.merge-box {
+  margin-top: 12px;
+}
+
+.merge-text {
+  width: 100%;
+  min-height: 280px;
+  margin-top: 7px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  line-height: 1.5;
+}
+
+.compare-empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.lucid-settings-card {
+  margin-top: 14px;
+}
+
+.lucid-settings-card summary {
+  padding: 4px 0;
+}
+
+.primary-action {
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .lucid-workspace {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .sync-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .version-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .project-subtitle {
+    display: none;
+  }
+
+  /* On phones the Vault and document pane become two real viewport-aware rows.
+   * Do not inherit the desktop height:100%/flex:1 1 0 combination, which can
+   * collapse the tree to zero height when the parent switches to auto height.
+   */
+  .lucid-workspace {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows:
+      clamp(250px, 38dvh, 360px)
+      minmax(clamp(320px, 48dvh, 520px), auto);
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .lucid-explorer {
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    max-height: none;
+    overflow: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .document-tree {
+    flex: 1 1 auto;
+    min-height: 150px;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  .lucid-document-pane {
+    width: 100%;
+    height: auto;
+    min-height: clamp(320px, 48dvh, 520px);
+    overflow: hidden;
+  }
+
+  .document-viewer {
+    width: calc(100% - 28px);
+    min-height: 260px;
+    padding-top: 24px;
+  }
+
+  .graph-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-canvas,
+  .graph-canvas svg {
+    min-height: 460px;
+  }
+
+  .section-heading,
+  .compare-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .compare-choice {
+    width: 100%;
+  }
+}
+
+
+.hunk-merge-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.hunk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hunk-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hunk-toolbar-controls button,
+.hunk-choice-btn {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.hunk-counter {
+  padding: 5px 8px;
+  border: 1px solid #6f4d4d;
+  border-radius: 999px;
+  color: #ffb0b0;
+  font-size: 11px;
+}
+
+.hunk-counter.resolved {
+  border-color: #496849;
+  color: #b7e6b7;
+}
+
+.hunk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diff-hunk {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #0d0d0d;
+}
+
+.diff-hunk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  background: #181818;
+  font-size: 12px;
+}
+
+.hunk-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hunk-choice-btn {
+  background: #222;
+  color: var(--muted);
+}
+
+.hunk-choice-btn.active {
+  border-color: #8f76e8;
+  background: #312759;
+  color: #fff;
+}
+
+.hunk-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hunk-side {
+  min-width: 0;
+}
+
+.hunk-side + .hunk-side {
+  border-left: 1px solid var(--border);
+}
+
+.hunk-side > span {
+  display: block;
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hunk-local > span {
+  background: rgba(74, 115, 164, 0.14);
+}
+
+.hunk-remote > span {
+  background: rgba(126, 92, 189, 0.14);
+}
+
+.hunk-side pre {
+  min-height: 54px;
+  max-height: 260px;
+  overflow: auto;
+  margin: 0;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.hunk-local pre {
+  background: rgba(55, 95, 142, 0.08);
+}
+
+.hunk-remote pre {
+  background: rgba(111, 75, 170, 0.08);
+}
+
+.hunk-result-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.hunk-result-box small {
+  color: var(--muted);
+}
+
+.hunk-result {
+  min-height: 320px;
+}
+
+@media (max-width: 760px) {
+  .hunk-toolbar,
+  .diff-hunk-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hunk-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .hunk-side + .hunk-side {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+
+/* LUCID AI structured note generation */
+.lucid-ai-card {
+  padding: 18px;
+}
+
+.lucid-ai-card .section-heading h2 {
+  margin-bottom: 4px;
+}
+
+.lucid-ai-card .section-heading p {
+  margin: 0;
+}
+
+.lucid-ai-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(420px, 1.18fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.lucid-ai-input-panel,
+.lucid-ai-preview-panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-deep);
+}
+
+.lucid-ai-input-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.lucid-ai-input-panel > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lucid-ai-input-panel > label > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lucid-ai-input-panel select,
+.lucid-ai-input-panel textarea {
+  width: 100%;
+}
+
+.lucid-ai-input-panel textarea {
+  min-height: 300px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.lucid-ai-actions {
+  margin-top: 2px;
+}
+
+.lucid-ai-preview-panel {
+  display: grid;
+  grid-template-rows: auto minmax(220px, 0.9fr) minmax(260px, 1.1fr);
+  overflow: hidden;
+}
+
+.lucid-ai-preview-head {
+  padding: 12px 14px;
+}
+
+.lucid-ai-preview-head h2 {
+  margin: 0 0 3px;
+  font-size: 17px;
+}
+
+.lucid-ai-markdown {
+  width: 100%;
+  min-height: 220px;
+  padding: 14px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: #0b0b0b;
+  color: var(--text);
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lucid-ai-rendered {
+  width: auto;
+  margin: 0;
+  padding: 16px 20px 30px;
+  overflow: auto;
+}
+
+.lucid-ai-rendered.empty-view {
+  padding-top: 34px;
+}
+
+@media (max-width: 900px) {
+  .lucid-ai-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lucid-ai-input-panel textarea {
+    min-height: 220px;
+  }
+
+  .lucid-ai-preview-panel {
+    grid-template-rows: auto minmax(240px, auto) minmax(300px, auto);
+  }
+}
+
+@media (max-width: 620px) {
+  .lucid-ai-card {
+    padding: 12px;
+  }
+
+  .lucid-ai-layout {
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .lucid-ai-input-panel {
+    padding: 10px;
+  }
+
+  .lucid-ai-input-panel select,
+  .lucid-ai-input-panel textarea,
+  .lucid-ai-markdown {
+    font-size: 16px;
+  }
+
+  .lucid-ai-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lucid-ai-actions button,
+  .lucid-ai-preview-head button {
+    min-height: 44px;
+  }
+
+  .lucid-ai-preview-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lucid-ai-preview-head button {
+    width: 100%;
+  }
+
+  .lucid-ai-markdown {
+    min-height: 38dvh;
+  }
+
+  .lucid-ai-rendered {
+    min-height: 38dvh;
+    padding: 14px;
+  }
+}
+
+
+.document-tree,
+.document-viewer {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  touch-action: pan-y;
+}

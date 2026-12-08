@@ -1,0 +1,149 @@
+/*
+ * NOVA shared design language, matched to the Planner.
+ * Loaded after each project's legacy CSS to keep existing layouts and behavior.
+ * Buttons use 42px base height; icon buttons retain compact semantics.
+ */
+:root {
+  --bg: #0c121e;
+  --panel: #152234;
+  --panel-deep: #101b2a;
+  --border: #283a4e;
+  --input-border: #354b63;
+  --text: #eaf1fc;
+  --muted: #96abc2;
+  --user-message: #234b55;
+  --nova-accent: #75e3d7;
+  --nova-accent-deep: #28565b;
+  --nova-surface: #1b2b3e;
+  --nova-line: #2b4055;
+}
+body {font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; background: var(--bg); color:var(--text);}
+.dashboard {max-width: 930px; margin-top: 34px; margin-bottom: 44px;}
+.project-dashboard {max-width: 930px;}
+.dashboard .topbar {
+  background: #111d2c; border: 1px solid var(--border);
+  border-radius: 16px; padding: 14px 17px; gap: 14px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.1);
+}
+.dashboard .brand-row {gap: 14px;}
+.dashboard .project-switcher {
+  display: flex; width: auto; max-width:100%; gap: 6px;
+  flex: 1 1 auto; min-width: 0;
+  overflow-x: auto; scrollbar-width:none;
+  overscroll-behavior-x:contain;
+}
+.dashboard .project-link {
+  flex: 0 0 auto; width:auto; min-width: 72px; height: 42px; min-height:42px;
+  padding: 0 13px; font-size:12px; font-weight:750; letter-spacing:.15px;
+  color:#98acc4; background:transparent;
+  border:1px solid transparent; border-radius:11px; box-shadow:none; transform:none;
+}
+.dashboard .project-link:hover {
+  background: #1e3447; border-color: #345569; color:#dceef4; transform:none;
+}
+.dashboard .project-link.active {
+  background: #1b454c; color: #aef6e9;
+  border-color: #39766e; box-shadow: none;
+}
+.dashboard > .tabs {gap:8px;margin-bottom:18px; padding: 2px;scrollbar-width:none;}
+.dashboard .tab-button {
+  flex: 0 0 auto; height:42px; min-height:42px;
+  border: 1px solid #2d4156; color:#a8bdd3;
+  background: #172639; border-radius:11px; padding: 0 15px;
+  font-size:13px; font-weight:650; line-height:1.1;
+}
+.dashboard .tab-button.active {
+  background:#24545a; border-color:#407d78; color:#d3fcf5;
+}
+.dashboard .tab-button:hover:not(:disabled){background:#284356;border-color:#477183;}
+.dashboard .card,.dashboard .lucid-workspace,.dashboard .lucid-explorer,
+.dashboard .echo-toolbar,.dashboard .echo-workspace-frame {
+  border-color:var(--border);
+}
+.dashboard .card {
+  background: var(--panel); border-radius:16px;
+  padding:22px; margin-bottom:16px;
+}
+.dashboard .metric,.dashboard .atlas-metric,.dashboard .atlas-tool {
+  background:var(--panel-deep); border-color:var(--border);
+  border-radius:12px;
+}
+.dashboard button:not(.tree-file):not(.sync-action-card),
+.dashboard input[type="button"],.dashboard input[type="submit"] {
+  min-height:42px; border:1px solid #344b61;
+  border-radius:11px; background:#203047;
+  color:var(--text); padding: 0 14px;
+  line-height:1.2;
+  transition: border-color .15s,background .15s,color .15s;
+}
+.dashboard button:not(.tree-file):not(.sync-action-card):hover:not(:disabled) {
+  background:#2b455c; border-color:#47768a;
+}
+.dashboard button.primary-action,
+.dashboard button#sendBtn,
+.dashboard button#scheduleSaveBtn,
+.dashboard button#echoDeviceIssueBtn {
+  background:var(--nova-accent); border-color:var(--nova-accent);
+  color:#0e2630; font-weight:800;
+}
+.dashboard button.primary-action:hover:not(:disabled),
+.dashboard button#sendBtn:hover:not(:disabled),
+.dashboard button#scheduleSaveBtn:hover:not(:disabled),
+.dashboard button#echoDeviceIssueBtn:hover:not(:disabled) {
+  background:#a4ffec; border-color:#a4ffec; color:#0e2630;
+}
+.dashboard button.icon-button,.dashboard button.tree-file {
+  min-height:36px; padding:6px 9px;
+}
+.dashboard button.danger:not(:disabled),
+.dashboard .danger-action {border-color:#784650;color:#ffb4b8;}
+.dashboard input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.dashboard select,.dashboard textarea {
+  border:1px solid var(--input-border);border-radius:10px;
+  background:#111d2c;color:var(--text);
+}
+.dashboard input:focus-visible,.dashboard select:focus-visible,.dashboard textarea:focus-visible {
+  outline:2px solid #5dccbf; outline-offset:2px;
+}
+.dashboard button:focus-visible,.dashboard a:focus-visible {
+  outline:2px solid #7ae8dc;outline-offset:3px;
+}
+.dashboard .echo-indicator {background:#1c2e40;}
+.dashboard .echo-workspace-frame {background:#0d1826;}
+.dashboard #logoutBtn,.dashboard #echoLogoutBtn {min-height:42px; height:42px; flex:0 0 auto;}
+@media(max-width:750px){
+  .dashboard,.project-dashboard{width:calc(100% - 24px);margin:16px auto 36px;}
+  .dashboard .topbar{padding:10px;gap:9px;}
+  .dashboard .brand-row{gap:9px;}
+  .dashboard .project-switcher{width:auto;flex:1 1 auto;max-width:100%;gap:5px;overflow-x:auto;}
+  .dashboard .project-link {width:auto;height:40px;min-height:40px;min-width:64px;padding:0 10px;font-size:11px;}
+  .dashboard > .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;}
+  .dashboard .tab-button {width:auto;min-width:unset;white-space:nowrap;height:42px;}
+  .dashboard #logoutBtn,.dashboard #echoLogoutBtn{height:40px;min-height:40px;padding:0 10px;}
+  .dashboard .card{padding:17px;}
+}
+@media(max-width:400px){
+  .dashboard .brand-row{gap:5px}
+  .dashboard .project-link{min-width:61px;padding:0 9px;font-size:11px;}
+  .dashboard .topbar .brand-symbol {display:none;}
+}
+/* Active states intentionally override generic button skin. */
+.dashboard button.tab-button.active {
+  background:#24545a;border-color:#407d78;color:#d3fcf5;
+}
+.dashboard button.tab-button.active:hover:not(:disabled) {
+  background:#2d6264;border-color:#63aa9f;color:#e1fff8;
+}
+.dashboard button.icon-button:not(.tree-file):not(.sync-action-card) {
+  width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+@media(max-width:750px){
+  .dashboard > .tabs {flex-wrap:wrap;overflow:visible;}
+  .dashboard .tab-button {flex:1 1 auto;min-width:0;}
+  .dashboard .pc-tab-actions {flex:1 0 100%;width:100%;margin-left:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* Primary controls take precedence over the shared neutral button rule. */
+.dashboard button.primary-action:not(.tree-file):not(.sync-action-card), .dashboard button#sendBtn:not(.tree-file):not(.sync-action-card), .dashboard button#scheduleSaveBtn:not(.tree-file):not(.sync-action-card), .dashboard button#echoDeviceIssueBtn:not(.tree-file):not(.sync-action-card) { background:var(--nova-accent);border-color:var(--nova-accent);color:#0e2630;font-weight:800;}
+.dashboard button.primary-action:hover:not(:disabled):not(.tree-file):not(.sync-action-card) {background:#a4ffec;color:#0e2630;border-color:#a4ffec;}

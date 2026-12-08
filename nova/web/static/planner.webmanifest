@@ -1,0 +1,26 @@
+{
+  "id": "/calendar",
+  "name": "NOVA Planner",
+  "short_name": "NOVA Planner",
+  "description": "광고 없는 개인 일정, 메모, 할 일, 가계부",
+  "lang": "ko",
+  "start_url": "/calendar",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c121e",
+  "theme_color": "#101724",
+  "icons": [
+    {
+      "src": "/static/planner-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/planner-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

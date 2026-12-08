@@ -1,0 +1,4 @@
+{
+  "server_url": "https://nova.example.com:8443",
+  "deploy_url": "http://NOVA_SERVER_LAN_IP:8766/api/app-builds/deploy/android"
+}

@@ -1,0 +1,24 @@
+{
+  "product": "NOVA",
+  "product_version": "0.2.0-beta.1",
+  "platform": "ios-ipados",
+  "platform_build": 5,
+  "status": "validated-beta",
+  "validated_at": "2026-10-11T06:20:00+09:00",
+  "source_commit_before_release_record": "5e77443",
+  "bundle_id": "io.github.nemomeovv.nova",
+  "installation": {
+    "physical_ipad": true,
+    "method": "AltServer sideload",
+    "launch": "pass",
+    "remote_ui": "pass",
+    "mtls": "pass"
+  },
+  "artifact": {
+    "filename": "NOVA-0.2.0-beta.1-ios-ipados-build5-unsigned-with-mtls.ipa",
+    "sha256": "OMITTED_FROM_PUBLIC_SNAPSHOT",
+    "size": 646036,
+    "published_to_github_release": false,
+    "reason_not_published": "contains private-beta mTLS client identity"
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101724">
+  <meta name="description" content="광고 없는 개인 일정, 메모, 할 일, 가계부">
+  <link rel="manifest" href="/static/planner.webmanifest">
+  <link rel="icon" href="/static/planner-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/planner-icon.png">
+  <link rel="stylesheet" href="/static/css/planner.css?v=2">
+  <title>NOVA Planner</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="logo" href="/calendar" aria-label="NOVA Planner"><span class="logo-mark">N</span><span>NOVA <b>Planner</b></span></a>
+    <a class="back-home" href="/" aria-label="NOVA 메인으로 돌아가기"><span aria-hidden="true">←</span> NOVA 홈으로</a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav" aria-label="기능">
+      <button class="nav-link selected" data-tab="calendar"><span class="nav-ico">▦</span>캘린더</button>
+      <button class="nav-link" data-tab="tasks"><span class="nav-ico">☑</span>할 일</button>
+      <button class="nav-link" data-tab="notes"><span class="nav-ico">▤</span>메모</button>
+      <button class="nav-link" data-tab="money"><span class="nav-ico">₩</span>가계부</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection"><span class="connection-dot" id="googleDot"></span><span id="googleStatus">Google Calendar 확인 중</span></div>
+      <div class="side-actions"><a href="/api/planner/google/connect" id="googleConnect">Google 연결</a><button id="googleDisconnect" hidden>연결 해제</button></div>
+      <a class="back-link" href="/">← NOVA 대시보드</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="top-left"><span class="eyebrow">MY WORKSPACE</span><h1 id="pageTitle">캘린더</h1><p id="pageSub">일정과 해야 할 일을 한눈에 확인하세요.</p></div>
+      <div class="top-actions"><a href="/" class="top-home" title="NOVA 메인으로 돌아가기"><span aria-hidden="true">←</span> NOVA</a><button class="primary add-global" id="addBtn"><span>＋</span> 새 항목</button></div>
+    </header>
+    <section class="stats" aria-label="요약">
+      <div class="stat"><div class="stat-label">이번 달 일정</div><strong id="statEvents">—</strong><span>등록된 일정</span></div>
+      <div class="stat"><div class="stat-label">남은 할 일</div><strong id="statTasks">—</strong><span>체크리스트</span></div>
+      <div class="stat"><div class="stat-label">이번 달 지출</div><strong id="statExpense">—</strong><span>원</span></div>
+    </section>
+    <section id="calendarPanel" class="view">
+      <div class="calendar-layout">
+        <article class="panel calendar-panel">
+          <div class="panel-bar"><div><h2 id="monthLabel"></h2><span class="muted">일정을 선택하거나 추가하세요</span></div><div class="month-controls"><button id="prevMonth" aria-label="이전 달">‹</button><button id="goToday">오늘</button><button id="nextMonth" aria-label="다음 달">›</button></div></div>
+          <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="month-grid" id="monthGrid" role="grid" aria-label="월간 일정"></div>
+        </article>
+        <article class="panel agenda-panel">
+          <div class="agenda-title"><div><div class="eyebrow">SELECTED DAY</div><h2 id="selectedDate"></h2></div><button class="square" id="addDay" aria-label="이 날짜에 일정 추가">＋</button></div>
+          <div class="agenda-list" id="agendaList"></div>
+          <div class="small-head"><span>이날의 할 일</span></div><div id="dayTasks" class="day-tasks"></div>
+        </article>
+      </div>
+    </section>
+    <section id="tasksPanel" class="view" hidden>
+      <article class="panel content-panel"><div class="section-heading"><div><h2>할 일</h2><p>마감일을 기록하고 완료된 작업을 체크하세요.</p></div><button class="outline" data-new="task">＋ 할 일 추가</button></div><div class="filter-row"><button class="filter active" data-filter="pending">진행 중</button><button class="filter" data-filter="all">전체</button><button class="filter" data-filter="done">완료</button></div><div class="stack-list" id="taskList"></div></article>
+    </section>
+    <section id="notesPanel" class="view" hidden>
+      <article class="panel content-panel"><div class="section-heading"><div><h2>메모</h2><p>빠르게 기록하고 필요할 때 수정하세요.</p></div><button class="outline" data-new="note">＋ 메모 추가</button></div><div class="note-grid" id="notesList"></div></article>
+    </section>
+    <section id="moneyPanel" class="view" hidden>
+      <div class="money-toolbar"><strong id="moneyMonthLabel"></strong><div class="month-controls"><button id="prevMoney" aria-label="이전 달">‹</button><button id="nextMoney" aria-label="다음 달">›</button></div></div>
+      <div class="money-overview"><div class="money-card"><span>이번 달 수입</span><strong id="incomeTotal">0원</strong></div><div class="money-card"><span>이번 달 지출</span><strong id="expenseTotal">0원</strong></div><div class="money-card"><span>이번 달 잔액 변화</span><strong id="netTotal">0원</strong></div></div>
+      <article class="panel content-panel"><div class="section-heading"><div><h2>수입 · 지출</h2><p>가계부는 NOVA 서버에만 저장됩니다.</p></div><button class="outline" data-new="transaction">＋ 거래 추가</button></div><div class="stack-list" id="moneyList"></div></article>
+    </section>
+    <footer>Private workspace · Powered by Raspberry Pi · 데이터는 NOVA 서버에 저장됩니다.</footer>
+  </main>
+</div>
+
+<dialog id="editor">
+  <form id="editorForm" method="dialog">
+    <div class="dialog-head"><div class="eyebrow">NOVA PLANNER</div><h2 id="dialogTitle">새 일정</h2><button type="button" id="closeEditor" aria-label="닫기">×</button></div>
+    <input type="hidden" id="entryKind" value="event">
+    <label class="form-line">제목<input id="entryTitle" maxlength="200" required placeholder="제목 입력"></label>
+    <label class="form-line" id="entryDateRow">날짜<input type="date" id="entryDate"></label>
+    <div class="split-row" id="timeRow"><label class="form-line">시작 시간<input type="time" id="entryStart"></label><label class="form-line">종료 시간<input type="time" id="entryEnd"></label></div>
+    <div class="split-row" id="financeRow" hidden><label class="form-line">구분<select id="entryCategory"><option value="expense">지출</option><option value="income">수입</option></select></label><label class="form-line">금액 (원)<input type="number" min="1" max="1000000000000" id="entryAmount" inputmode="numeric"></label></div>
+    <label class="form-line">메모<textarea id="entryBody" rows="4" maxlength="20000" placeholder="세부 내용 (선택)"></textarea></label>
+    <label class="form-line" id="sourceRow" hidden>일정 저장 위치<select id="entrySource"><option value="local">NOVA 자체 일정</option><option value="google">Google Calendar (삼성 캘린더 연동)</option></select></label>
+    <div class="dialog-actions"><button type="button" class="danger-text" id="removeEntry" hidden>삭제</button><div class="push"></div><button type="button" class="outline" id="cancelEditor">취소</button><button type="submit" class="primary" id="saveEntry">저장</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/js/planner.js?v=1" defer></script>
+</body>
+</html>

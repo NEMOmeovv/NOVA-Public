@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>NOVA Login</title>
+  <link rel="stylesheet" href="/static/css/common.css?v=2">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+  <h1>NOVA</h1>
+  <p id="description">확인 중...</p>
+
+  <form id="form" class="hidden">
+    <label for="username">아이디</label>
+    <input id="username" autocomplete="username" required>
+
+    <label for="password">비밀번호</label>
+    <input id="password" type="password"
+           autocomplete="current-password"
+           required minlength="12">
+
+    <div id="confirmBox" class="hidden">
+      <label for="confirm">비밀번호 확인</label>
+      <input id="confirm" type="password" minlength="12">
+    </div>
+
+    <button id="submit" type="submit">계속</button>
+  </form>
+
+  <div id="error"></div>
+</main>
+
+<script type="module" src="/static/js/auth.js"></script>
+</body>
+</html>

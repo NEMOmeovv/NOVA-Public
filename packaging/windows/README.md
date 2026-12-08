@@ -1,0 +1,1 @@
+# Windows Packaging\n\nTarget: `windows-x64`\n\nPlanned output: installer + NOVA service/desktop components.\n

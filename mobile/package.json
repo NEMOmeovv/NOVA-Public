@@ -1,0 +1,40 @@
+{
+  "name": "nova-mobile",
+  "version": "0.2.0-beta.1",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "version:sync": "node scripts/sync-version.mjs",
+    "configure": "npm run version:sync && node scripts/configure.mjs",
+    "sync": "npm run configure && cap sync",
+    "android:sync": "npm run configure && cap sync android",
+    "ios:sync": "npm run configure && cap sync ios",
+    "certs:install": "node scripts/install-device-certs.mjs all",
+    "certs:android": "node scripts/install-device-certs.mjs android",
+    "certs:ios": "node scripts/install-device-certs.mjs ios",
+    "mobile:sync": "npm run sync && npm run certs:install",
+    "android:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1",
+    "android:ci": "bash scripts/build-android-ci.sh",
+    "android:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android-release.ps1",
+    "android:deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-android.ps1",
+    "android:publish": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-android.ps1",
+    "android:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-android.ps1",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios",
+    "ios:unsigned": "bash scripts/build-ios-unsigned.sh",
+    "ios:finalize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/finalize-ios-unsigned.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/cli": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/ios": "^8.5.3"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

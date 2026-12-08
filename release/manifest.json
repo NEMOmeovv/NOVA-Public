@@ -1,0 +1,35 @@
+{
+  "product": "NOVA",
+  "version": "0.2.0-beta.1",
+  "channel": "beta",
+  "core_api": 1,
+  "builds": {
+    "linux-arm64": {
+      "build": 1,
+      "status": "supported",
+      "note": "Raspberry Pi primary runtime"
+    },
+    "linux-x64": {
+      "build": 0,
+      "status": "planned"
+    },
+    "windows-x64": {
+      "build": 0,
+      "status": "planned"
+    },
+    "macos-universal": {
+      "build": 0,
+      "status": "planned"
+    },
+    "android": {
+      "build": 4,
+      "status": "beta",
+      "note": "On-device accessibility actuator + NOVA web remote control MVP; physical APK test pending."
+    },
+    "ios-ipados": {
+      "build": 5,
+      "status": "beta",
+      "note": "Physical iPad validation passed on build 5 (2026-10-11)."
+    }
+  }
+}

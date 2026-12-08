@@ -1,0 +1,56 @@
+name: Build NOVA Android
+
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Android compile validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      # Compile-only URL. The validation APK is intentionally not deployable.
+      NOVA_MOBILE_SERVER_URL: https://nova.invalid
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Build Android validation APK
+        working-directory: mobile
+        run: bash scripts/build-android-ci.sh
+
+      - name: Upload validation APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-Android-debug-validation
+          path: mobile/dist/NOVA-Android-debug.apk
+          retention-days: 1
+          if-no-files-found: error
